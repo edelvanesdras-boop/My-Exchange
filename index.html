@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta name="description" content="Planejador de viagem ao Reino Unido: calendário, itinerário, Londres, Manchester, Edimburgo, voos, reservas, orçamento e checklist."/>
+<meta name="theme-color" content="#142b43"/>
+<meta name="robots" content="noindex, nofollow"/>
+<link rel="manifest" href="manifest.webmanifest"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%87%AC%F0%9F%87%A7%3C/text%3E%3C/svg%3E"/>
+<title>UK Planner — Planejador de viagem ao Reino Unido</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{
+ --ink:#1d2b3b;--navy:#142b43;--navy2:#203d58;--wine:#8d3540;--paper:#f5f0e7;
+ --paper2:#fbf9f4;--line:#e5ddd0;--muted:#7c7b77;--gold:#b88b54;--blue:#dceaf3;
+ --green:#e4eee3;--lilac:#eee7f4;--rose:#f5e5e4;--shadow:0 12px 34px rgba(34,43,53,.08);
+ --radius:18px
+}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.5 'DM Sans',sans-serif}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+a{color:var(--wine);text-decoration:none}a:hover{text-decoration:underline}
+.app{min-height:100vh;display:grid;grid-template-columns:238px minmax(0,1fr)}
+.sidebar{background:linear-gradient(180deg,#12283e,#1c344c);color:#f8f4ec;padding:25px 17px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+.brand{padding:2px 10px 17px;border-bottom:1px solid #ffffff24}.brand-mark{font-family:'Playfair Display';font-size:27px;line-height:1}.brand small{display:block;color:#c4d0d9;letter-spacing:.13em;text-transform:uppercase;font-size:9px;margin-top:8px}
+.nav-label{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#9eafbd;padding:0 12px;margin-bottom:6px}
+.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#dce4ea;text-align:left;padding:10px 12px;border-radius:10px;font-weight:500;display:flex;gap:11px;align-items:center}.nav button span{width:18px;text-align:center;color:#d9c6a5}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.side-note{margin-top:auto;border:1px solid #ffffff26;border-radius:13px;padding:13px;color:#d4dce3;font-size:11px}.side-note b{display:block;color:#fff;font-size:13px;margin-bottom:4px}
+main{min-width:0;padding:24px clamp(16px,3vw,42px) 48px;max-width:1700px;width:100%;margin:auto}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:16px}.crumb{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:10px;padding:9px 13px;font-size:12px;font-weight:700}.btn.primary{background:var(--wine);border-color:var(--wine);color:#fff}.btn.dark{background:var(--navy);border-color:var(--navy);color:white}.btn.ghost{background:transparent}.btn.danger{color:#a33b3b}
+.hero{height:270px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(90deg,rgba(13,30,47,.78),rgba(13,30,47,.12)),url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1800&q=85') center 48%/cover;color:white;box-shadow:var(--shadow)}
+.hero:after{content:"";position:absolute;inset:auto 0 0;height:70px;background:linear-gradient(transparent,rgba(12,27,41,.28))}
+.hero-content{position:absolute;z-index:1;left:clamp(22px,4vw,54px);top:35px;max-width:660px}.eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e7d2b5}.hero h1{font:600 clamp(34px,4vw,56px)/1.05 'Playfair Display',serif;margin:9px 0}.hero p{color:#f0e9df;margin:0;font-size:14px}.hero-stamp{position:absolute;right:32px;top:25px;border:1px solid #ffffff90;border-radius:50%;width:84px;height:84px;display:grid;place-items:center;text-align:center;font-size:10px;letter-spacing:.12em;transform:rotate(10deg);z-index:1}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper2);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);margin-top:-24px;position:relative;z-index:2;margin-left:22px;margin-right:22px;padding:15px 8px}
+.stat{padding:4px 18px;border-right:1px solid var(--line);display:flex;gap:12px;align-items:center}.stat:last-child{border:0}.stat-icon{font-size:23px;color:var(--wine)}.stat b{display:block;font-size:15px}.stat small{display:block;color:var(--muted);font-size:10px}
+.section{margin-top:30px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:13px}.section-head h2{font:600 25px 'Playfair Display',serif;margin:0;color:var(--navy)}.section-head p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(440px,1.25fr);gap:17px;align-items:stretch}
+.destinations{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.destination{height:220px;border-radius:15px;overflow:hidden;position:relative;background:#8d9aa1;box-shadow:var(--shadow)}
+.destination img{width:100%;height:100%;object-fit:cover;transition:transform .35s}.destination:hover img{transform:scale(1.04)}
+.destination:after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(transparent,rgba(13,24,35,.8))}
+.destination strong{position:absolute;z-index:1;bottom:14px;left:14px;color:white;font:600 23px 'Playfair Display',serif}
+.destination small{position:absolute;z-index:1;bottom:6px;left:15px;color:#f3e9df;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.panel{background:var(--paper2);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}.panel-pad{padding:17px}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}.panel-title h3{font:600 19px 'Playfair Display',serif;margin:0;color:var(--navy)}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}.cal-head strong{font-size:14px;color:var(--navy)}.cal-tools{display:flex;gap:5px;align-items:center}.cal-tools .btn{padding:6px 9px}.switch{display:flex;background:#eee8de;border-radius:9px;padding:3px}.switch button{border:0;background:transparent;padding:5px 8px;border-radius:7px;font-size:10px;color:var(--muted)}.switch button.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px #0001}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}.weekday{font-size:9px;text-align:center;padding:7px 2px;background:#f2eee7;color:var(--muted);font-weight:700}.cal-cell{min-height:72px;padding:5px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);cursor:pointer;background:#fffefa}.cal-cell.out{background:#f6f3ed;color:#aaa}.cal-cell.selected{box-shadow:inset 0 0 0 2px var(--wine);background:#fff9f6}.cal-num{font-size:10px;font-weight:700;color:var(--navy)}.cal-event{display:block;border-radius:4px;padding:3px 4px;margin-top:3px;font-size:8px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--blue);color:#2c4a60}.cat-travel{background:var(--lilac)}.cat-london{background:var(--rose)}.cat-scotland{background:var(--green)}.cat-football{background:#f7ebd5}.cat-lesson{background:var(--blue)}.cat-personal{background:#f0e4d9}.cal-legend{display:flex;gap:9px;flex-wrap:wrap;margin-top:9px;color:var(--muted);font-size:9px}.cal-legend i{display:inline-block;width:7px;height:7px;border-radius:2px;margin-right:3px}
+.day-panel{margin-top:11px;padding:11px;border:1px solid var(--line);border-radius:11px;background:#fff}.day-panel h4{margin:0 0 7px;font-size:12px;color:var(--wine)}.day-event{display:flex;gap:8px;padding:6px 0;border-top:1px solid #f0ece5;font-size:10px}.day-event time{min-width:42px;color:var(--muted)}.day-event span{flex:1}
+.experience-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.experience{background:var(--paper2);border:1px solid var(--line);border-radius:14px;overflow:hidden}.experience img{width:100%;height:118px;object-fit:cover;display:block}.experience .body{padding:12px}.tag{display:inline-block;background:#efe5d9;color:#76533c;border-radius:99px;padding:3px 7px;font-size:9px;font-weight:700}.experience h3{font:600 16px 'Playfair Display',serif;margin:7px 0 3px}.experience p{font-size:10px;color:var(--muted);margin:0}
+.bottom-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}.progress-ring{width:82px;height:82px;border-radius:50%;background:conic-gradient(#477c58 0 72%,#e8e2d6 72%);display:grid;place-items:center;position:relative}.progress-ring:before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--paper2)}.progress-ring b{position:relative;font-size:19px;color:var(--navy)}.progress-flex{display:flex;align-items:center;gap:14px}.task{display:flex;gap:8px;align-items:flex-start;font-size:10px;padding:5px 0}.task input{accent-color:var(--wine);margin-top:2px}.task.done span{text-decoration:line-through;color:#9a9a94}
+.list-clean{list-style:none;padding:0;margin:0}.list-clean li{padding:8px 0;border-top:1px solid var(--line);font-size:11px}.list-clean li:first-child{border-top:0}
+.page{display:none}.page.active{display:block}.page-title{font:600 32px 'Playfair Display',serif;color:var(--navy);margin:0}.page-intro{color:var(--muted);font-size:12px;margin:4px 0 18px}
+.city-hero{height:220px;border-radius:17px;background-size:cover;background-position:center;position:relative;overflow:hidden;color:#fff;margin-bottom:16px}.city-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#142b43c9,#142b4320)}.city-hero div{position:absolute;z-index:1;left:25px;bottom:22px}.city-hero h2{font:600 38px 'Playfair Display';margin:0}.city-hero p{margin:2px 0;font-size:11px}
+.attraction-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.attraction{padding:13px;background:var(--paper2);border:1px solid var(--line);border-radius:12px}.attraction h4{font:600 15px 'Playfair Display';margin:0 0 4px}.attraction p{font-size:10px;color:var(--muted);margin:0 0 7px}.attraction label{font-size:10px;display:flex;gap:6px;align-items:center;color:var(--ink)}.attraction input{accent-color:var(--wine)}
+.event-form{display:none;padding:16px;background:#f1ece3;border:1px solid var(--line);border-radius:13px;margin:12px 0}.event-form.open{display:block}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.field.full{grid-column:1/-1}.field label{display:block;font-size:10px;color:var(--muted);font-weight:700;margin-bottom:4px}.field input,.field select,.field textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:#fffefa;color:var(--ink)}.field textarea{min-height:58px}.form-actions{display:flex;justify-content:flex-end;gap:7px;margin-top:10px}
+.event-manage{display:grid;grid-template-columns:1fr 1fr;gap:12px}.event-row{display:flex;justify-content:space-between;gap:10px;padding:9px;border-bottom:1px solid var(--line);font-size:11px}.event-row small{display:block;color:var(--muted);font-size:9px}.event-row button{padding:4px 7px;font-size:9px}
+.link-row{display:flex;gap:10px;flex-wrap:wrap}.link-row a{font-size:11px}
+@media(max-width:1120px){.app{grid-template-columns:190px 1fr}.dashboard-grid{grid-template-columns:1fr}.bottom-grid{grid-template-columns:1fr 1fr}.stat{padding:4px 10px}}
+@media(max-width:760px){.app{display:block}.sidebar{height:auto;position:relative;padding:13px}.brand{border:0;padding:3px 7px}.brand-mark{font-size:20px}.brand small{margin-top:2px}.sidebar .nav-label,.side-note{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:11px}.hero{height:225px}.hero-stamp{display:none}.stats{margin:-15px 8px 0;grid-template-columns:1fr 1fr;gap:6px}.stat:nth-child(2){border:0}.stat{padding:8px}.destinations{grid-template-columns:repeat(3,1fr)}.destination{height:150px}.experience-grid{grid-template-columns:1fr 1fr}.bottom-grid{grid-template-columns:1fr}.attraction-grid{grid-template-columns:1fr 1fr}.cal-cell{min-height:57px;padding:3px}.cal-event{font-size:7px}.cal-tools{flex-wrap:wrap}.event-manage{grid-template-columns:1fr}}
+@media(max-width:480px){main{padding:13px 10px 35px}.topline{align-items:flex-start}.hero h1{font-size:34px}.hero-content{top:28px}.destinations{grid-template-columns:1fr 1fr}.destination:last-child{display:none}.experience-grid,.attraction-grid{grid-template-columns:1fr}.stat b{font-size:12px}.stat small{font-size:9px}.cal-cell{min-height:50px}.cal-num{font-size:9px}}
+</style>
+<style>
+/* V5 — central de edição aprofundada */
+.editor-hub{background:var(--paper2);border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow)}
+.editor-tabs{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0 17px}
+.editor-tabs button{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;font-size:11px;font-weight:700;color:var(--navy)}
+.editor-tabs button.active{background:var(--navy);color:#fff}
+.editor-pane{display:none}.editor-pane.active{display:block}
+.editor-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.editor-field label{display:block;font-size:10px;color:var(--muted);font-weight:700;margin:0 0 4px}
+.editor-field input,.editor-field select,.editor-field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:9px;background:white;color:var(--ink);font:inherit;font-size:12px}
+.editor-field textarea{min-height:66px}
+.editor-field.full{grid-column:1/-1}
+.editor-actions{display:flex;gap:7px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}
+.editor-records{display:grid;gap:7px;margin-top:14px}
+.editor-record{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.editor-record img{width:54px;height:48px;object-fit:cover;border-radius:7px;background:#eee}
+.editor-record b{font-size:11px;display:block}.editor-record small{font-size:9px;color:var(--muted);display:block;overflow-wrap:anywhere}
+.editor-record .btn{padding:5px 8px;font-size:10px}
+.editor-hint{font-size:10px;color:var(--muted);margin:7px 0 12px}
+.editor-preview{display:flex;gap:10px;align-items:center;margin-top:8px}
+.editor-preview img{width:100px;height:70px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.editor-empty{padding:18px;text-align:center;color:var(--muted);font-size:11px;border:1px dashed var(--line);border-radius:10px}
+@media(max-width:650px){.editor-grid{grid-template-columns:1fr}.editor-field.full{grid-column:auto}.editor-record{grid-template-columns:42px minmax(0,1fr)}.editor-record img{width:42px;height:42px}.editor-record .record-actions{grid-column:2}}
+</style>
+<style>
+/* Guia editorial aprofundado */
+.destination{display:block;text-decoration:none;color:inherit}
+.destination:hover{text-decoration:none}
+.destination:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.info-intro{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;margin:18px 0}
+.info-copy{background:var(--paper2);border:1px solid var(--line);border-radius:15px;padding:17px}
+.info-copy h3,.transport-panel h3,.guide-card h3{font:600 19px 'Playfair Display',serif;color:var(--navy);margin:0 0 7px}
+.info-copy p,.guide-card p{font-size:11px;line-height:1.7;color:#555b60;margin:0 0 9px}
+.info-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.info-fact{background:#f1ece3;border-radius:9px;padding:10px;font-size:10px}
+.info-fact b{display:block;color:var(--navy);font-size:12px;margin-bottom:2px}
+.transport-panel{background:#eaf0f2;border:1px solid #d7e1e5;border-radius:15px;padding:17px;margin:16px 0}
+.transport-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.transport-item{background:#fff;border-radius:10px;padding:12px}
+.transport-item b{display:block;font-size:11px;color:var(--navy);margin-bottom:5px}
+.transport-item p{font-size:10px;line-height:1.6;color:#5c646b;margin:0 0 8px}
+.guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:13px}
+.guide-card{background:var(--paper2);border:1px solid var(--line);border-radius:13px;overflow:hidden;display:grid;grid-template-columns:112px 1fr;min-height:155px}
+.guide-card img{width:112px;height:100%;min-height:155px;object-fit:cover;background:#ddd}
+.guide-card .guide-body{padding:12px}
+.guide-card .guide-kicker{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--wine);font-weight:700;margin-bottom:4px}
+.guide-card h3{font-size:16px;margin-bottom:5px}
+.guide-card p{margin-bottom:7px}
+.guide-links{display:flex;gap:6px;flex-wrap:wrap}
+.guide-links a,.map-link{font-size:9px;font-weight:700;color:var(--wine);text-decoration:underline;text-underline-offset:2px}
+.map-frame{width:100%;height:255px;border:0;border-radius:11px;background:#e7e4dc}
+.map-caption{font-size:9px;color:var(--muted);margin-top:6px}
+.culture-note{border-left:3px solid var(--gold);padding:9px 12px;background:#f4eee4;border-radius:0 9px 9px 0;margin:9px 0;font-size:10px;line-height:1.65;color:#555}
+.link-pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.link-pills a{background:#fff;border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:10px;font-weight:700}
+@media(max-width:760px){.info-intro{grid-template-columns:1fr}.transport-grid{grid-template-columns:1fr}.guide-grid{grid-template-columns:1fr}.guide-card{grid-template-columns:92px 1fr}.guide-card img{width:92px}}
+</style>
+<style>
+.favorites-panel{margin:28px 0 8px;padding:22px;background:linear-gradient(145deg,#fffdf8,#f7f1e7);border:1px solid #e5ddd0;border-radius:18px;box-shadow:0 10px 28px rgba(34,43,53,.06)}
+.favorites-panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}
+.favorites-panel h3{font:600 21px 'Playfair Display',serif;color:#142b43;margin:0}
+.favorites-subtitle{font-size:11px;color:#7c7b77;margin:4px 0 0}
+.favorites-count{white-space:nowrap;border-radius:99px;background:#eee7dc;color:#69543c;padding:5px 10px;font-size:10px;font-weight:700}
+.favorites-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:9px}
+.favorite-link{display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 12px;border:1px solid #e9e1d6;border-radius:11px;background:#fffefa;color:#203d58!important;text-decoration:none!important;font-size:12px;font-weight:600;line-height:1.35;overflow-wrap:anywhere;transition:transform .15s,border-color .15s,box-shadow .15s}
+.favorite-link:before{content:'↗';flex:0 0 22px;width:22px;height:22px;display:grid;place-items:center;border-radius:7px;background:#f1e9dd;color:#8d3540;font-size:13px}
+.favorite-link:hover{transform:translateY(-1px);border-color:#c9b28f;box-shadow:0 5px 14px rgba(34,43,53,.07)}
+@media(max-width:650px){.favorites-panel{padding:16px}.favorites-panel-head{align-items:center}.favorites-grid{grid-template-columns:1fr}}
+
+/* ===== Organização em abas, menu agrupado e Orçamento ===== */
+.sidebar{overflow-y:auto}
+.nav-groups{display:grid;gap:18px}
+.guide-wrap{display:contents}
+[data-pane][hidden]{display:none!important}
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 16px;padding:9px 0;position:sticky;top:0;z-index:6;background:var(--paper);border-bottom:1px solid var(--line)}
+.subtabs button{border:1px solid var(--line);background:var(--paper2);color:var(--ink);border-radius:999px;padding:8px 15px;font-size:12px;font-weight:700}
+.subtabs button:hover{border-color:#c9b28f}
+.subtabs button.active{background:var(--navy);border-color:var(--navy);color:#fff}
+.bud-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.bud-kpi{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:14px;box-shadow:var(--shadow);display:grid;gap:3px}
+.bud-kpi span{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.bud-kpi b{font:600 24px 'Playfair Display',serif;color:var(--navy)}
+.bud-kpi small{color:var(--muted);font-size:11px;min-height:14px}
+.bud-grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.bud-h{font:600 18px 'Playfair Display',serif;color:var(--navy);margin-bottom:10px}
+.bud-row{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:center;padding:5px 0;font-size:12px}
+.bud-bar{height:8px;background:#e9e2d7;border-radius:9px;overflow:hidden}
+.bud-bar i{display:block;height:100%;background:var(--wine);border-radius:9px}
+.bud-bar.over i{background:#c0392b}
+.bud-form{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.bud-f{display:grid;gap:4px;font-size:11px;font-weight:700;color:var(--muted)}
+.bud-f.w2{grid-column:span 2}
+.bud-f input,.bud-f select,.bud-filters input,.bud-filters select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 10px;color:var(--ink);font-weight:500;width:100%;min-width:0}
+.bud-filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:8px;margin-bottom:12px}
+.bud-table-wrap{overflow-x:auto}
+.bud-table{width:100%;border-collapse:collapse;font-size:12px}
+.bud-table th{text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.bud-table td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.bud-table .r{text-align:right;white-space:nowrap}
+.bud-chip{border:0;border-radius:99px;padding:4px 10px;font-size:10px;font-weight:700;background:#efe5d9;color:#76533c}
+.bud-chip.pago{background:var(--green);color:#2f5d34}
+.bud-warn{background:#fff3e0;border:1px solid #ecc88f;color:#7a4a05;border-radius:12px;padding:10px 13px;margin-bottom:12px;font-size:12px}
+.bud-miss{color:#a33b3b;font-weight:700;font-size:11px}
+.bud-empty{color:var(--muted);font-size:12px;padding:8px 0}
+.bud-foot,.bud-hint,.bud-msg{font-size:11px;color:var(--muted);margin-top:10px}
+.bud-msg{color:#a33b3b;min-height:14px}
+@media(max-width:900px){.bud-kpis{grid-template-columns:1fr 1fr}.bud-grid2{grid-template-columns:1fr}.bud-form{grid-template-columns:1fr 1fr}.bud-filters{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.nav-groups{display:flex;overflow-x:auto;gap:0}.nav-groups>div,.nav-groups .nav{display:contents}}
+@media(max-width:520px){.bud-form{grid-template-columns:1fr}.bud-f.w2{grid-column:auto}.bud-row{grid-template-columns:100px 1fr auto}.bud-filters{grid-template-columns:1fr}}
+
+/* ===== Hoje, contagem regressiva, configurações ===== */
+.td-hero{background:linear-gradient(135deg,var(--navy),#1d3f63);color:#fff;border-radius:18px;padding:26px 28px;margin-bottom:14px;display:grid;gap:8px;justify-items:start}
+.td-big{font:600 34px 'Playfair Display',serif}
+.td-sub{opacity:.85;font-size:13px}
+.td-ev{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.td-ev:last-child{border-bottom:0}
+.td-t{font-weight:700;color:var(--wine)}
+.td-ev small{display:block;color:var(--muted);margin-top:2px}
+#cdChip{font-weight:700}
+</style></head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div data-slot="brand" class="brand"><div class="brand-mark">UK Planner</div><small>Planejador de viagem · Reino Unido</small></div>
+<div class="nav-groups">
+<div><div class="nav-label">Planejamento</div><nav class="nav">
+<button class="active" data-page="overview"><span>⌂</span>Visão geral</button>
+<button data-page="today"><span>◉</span>Hoje</button>
+<button data-page="calendarPage"><span>▦</span>Calendário</button>
+<button data-page="itinerary"><span>⇢</span>Itinerário</button>
+</nav></div>
+<div><div class="nav-label">Destinos</div><nav class="nav">
+<button data-page="london"><span>♜</span>Londres</button>
+<button data-page="manchester"><span>⌂</span>Manchester</button>
+<button data-page="edinburgh"><span>♧</span>Edimburgo</button>
+<button data-page="experiences"><span>✧</span>Experiências</button>
+</nav></div>
+<div><div class="nav-label">Logística</div><nav class="nav">
+<button data-page="logistics"><span>▤</span>Voos &amp; reservas</button>
+<button data-page="budget"><span>£</span>Orçamento</button>
+<button data-page="prep"><span>✓</span>Preparação</button>
+</nav></div>
+<div><div class="nav-label">Ferramentas</div><nav class="nav">
+<button data-page="editorHub"><span>✎</span>Editor completo</button>
+<button data-page="settings"><span>⚙</span>Configurações</button>
+</nav></div>
+</div>
+<div data-slot="sidenote" class="side-note"><b>Sua viagem</b>Defina as datas em Configurações<br/>Contagem regressiva e agenda</div>
+</aside>
+<main>
+<div class="topline"><div data-slot="crumb" class="crumb">Seu espaço de viagem / Reino Unido</div><div class="top-actions"><button class="btn" id="siteEditToggle">✎ Editar site</button><button class="btn" id="exportIcs">↓ Exportar agenda (.ics)</button><button class="btn primary" id="quickAdd">＋ Novo evento</button></div></div>
+<div id="siteEditorBar" style="display:none;background:#203d58;color:white;border-radius:13px;padding:12px 15px;margin:-5px 0 16px;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
+<div><b style="font-size:12px">Modo de edição ativado</b><div style="font-size:10px;color:#d7e0e7">Clique em textos para editar, fotos para trocar e links para alterar. As mudanças são salvas neste navegador.</div></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" id="addAttraction">＋ Adicionar atração</button><button class="btn" id="addCustomLink">＋ Adicionar link</button><button class="btn" id="finishSiteEdit">Concluir edição</button></div>
+</div>
+<section class="page active" id="overview">
+<div class="hero"><div data-slot="herotext" class="hero-content"><div class="eyebrow">Estudos · Cultura · História · Experiências</div><h1>Minha viagem ao Reino Unido</h1><p>Roteiro, reservas, orçamento e checklist em um só lugar.</p></div><div data-slot="herostamp" class="hero-stamp">UNITED<br/>KINGDOM</div></div>
+<div data-slot="ov-stats" class="stats">
+<div class="stat"><div class="stat-icon">▦</div><div><b>Defina as datas</b><small>em Configurações</small></div></div>
+<div class="stat"><div class="stat-icon">⌑</div><div><b>Seu plano</b><small>estudos, lazer ou trabalho</small></div></div>
+<div class="stat"><div class="stat-icon">⌖</div><div><b>3 destinos</b><small>Manchester · Edimburgo · Londres</small></div></div>
+<div class="stat"><div class="stat-icon">✧</div><div><b>Experiências</b><small>Passeios · Cultura · Eventos</small></div></div>
+</div>
+<div class="section dashboard-grid">
+<div><div class="section-head"><div><h2>Meus destinos</h2><p>Três lugares, experiências diferentes.</p></div></div>
+<div class="destinations">
+<a aria-label="Abrir página de Londres" class="destination" data-destination-link="london" href="#london"><img alt="Londres" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;w=700&amp;q=80"/><strong>Londres</strong><small>História · Cultura ↗</small></a>
+<a aria-label="Abrir página de Manchester" class="destination" data-destination-link="manchester" href="#manchester"><img alt="Manchester" src="https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&amp;fit=crop&amp;w=700&amp;q=80"/><strong>Manchester</strong><small>Estudos · Futebol ↗</small></a>
+<a aria-label="Abrir página de Edimburgo" class="destination" data-destination-link="edinburgh" href="#edinburgh"><img alt="Edimburgo" src="https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=700&amp;q=80"/><strong>Edimburgo</strong><small>Castelo · Paisagens ↗</small></a>
+</div>
+</div>
+<div class="panel panel-pad">
+<div class="panel-title"><h3>Meu cronograma</h3><button class="btn ghost" data-goto="calendarPage">Abrir calendário ↗</button></div>
+<div class="cal-head"><div class="cal-tools"><button class="btn" id="prevMonth">‹</button><strong id="monthLabel"></strong><button class="btn" id="nextMonth">›</button></div><div class="switch"><button class="active" data-view="month">Mês</button><button data-view="week">Semana</button><button data-view="day">Dia</button></div></div>
+<div class="calendar" id="miniCalendar"></div>
+<div class="cal-legend"><span><i style="background:var(--blue)"></i>Aulas</span><span><i style="background:var(--lilac)"></i>Viagens</span><span><i style="background:var(--green)"></i>Escócia</span><span><i style="background:var(--rose)"></i>Londres</span></div>
+<div class="day-panel" id="selectedDay"><h4>Selecione uma data</h4><div class="tiny">Os compromissos do dia aparecem aqui.</div></div>
+</div>
+</div>
+<div class="section"><div class="section-head"><div><h2>Experiências em destaque</h2><p>Os momentos que merecem espaço especial no roteiro.</p></div><button class="btn" data-goto="experiences">Ver todas</button></div>
+<div data-slot="ov-exp" class="experience-grid">
+<article class="experience"><img alt=" Evento esportivo"src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA</span><h3>Evento esportivo</h3><p>Adicione aqui uma partida ou evento que você quer assistir.</p></div></article>
+<article class="experience"><img alt=" Passeio ou tour"src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA</span><h3>Passeio ou tour</h3><p>Adicione aqui um passeio, museu ou tour.</p></div></article>
+<article class="experience"><img alt=" Teatro ou show"src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA · NOITE</span><h3>Teatro ou show</h3><p>Adicione aqui um espetáculo ou programa noturno.</p></div></article>
+</div>
+</div>
+<div class="section bottom-grid">
+<div class="panel panel-pad"><div class="panel-title"><h3>Progresso do planejamento</h3><span class="tiny" id="progressText">0%</span></div><div class="progress-flex"><div class="progress-ring" id="progressRing"><b id="progressNumber">0%</b></div><div class="tiny">Marque os itens da preparação conforme forem resolvidos.</div></div></div>
+<div class="panel panel-pad"><div class="panel-title"><h3>Próximos passos</h3><button class="btn ghost" data-goto="prep">Ver lista</button></div><ul data-slot="ov-next" class="list-clean"><li>□ Defina as datas da viagem em Configurações</li><li>□ Revise o checklist de preparação</li><li>□ Cadastre voos e hospedagem em Voos &amp; reservas</li><li>□ Registre seus gastos no Orçamento</li></ul></div>
+<div class="panel panel-pad"><div class="panel-title"><h3>Resumo financeiro</h3><button class="btn" data-goto="budget">Ver orçamento</button></div><div id="finTotal" style="font:600 25px 'Playfair Display';color:var(--navy)">R$ 0,00</div><div class="tiny" id="finNote">Registre seus gastos na página Orçamento.</div><hr style="border:0;border-top:1px solid var(--line);margin:12px 0"/><div class="tiny">Seguro, mala, roupas, eSIM, hospedagem e passeios serão acompanhados no orçamento.</div></div>
+</div>
+</section>
+<section class="page" id="calendarPage">
+<div class="section-head"><div><h1 class="page-title">Calendário da viagem</h1><p class="page-intro">Organize aulas, passeios e deslocamentos. Clique em uma data para ver ou editar os compromissos.</p></div><button class="btn primary" id="addFromCalendar">＋ Novo evento</button></div>
+<div class="panel panel-pad">
+<div class="cal-head"><div class="cal-tools"><button class="btn" id="calPrev">‹</button><strong id="fullMonthLabel"></strong><button class="btn" id="calNext">›</button><button class="btn" id="goTrip">Início da viagem</button></div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input id="datePicker" type="date" value=""/><div class="switch"><button class="active" data-view="month">Mês</button><button data-view="week">Semana</button><button data-view="day">Dia</button></div></div></div>
+<div class="calendar" id="fullCalendar"></div><div class="cal-legend"><span><i style="background:var(--blue)"></i>Aulas</span><span><i style="background:var(--lilac)"></i>Deslocamentos</span><span><i style="background:var(--green)"></i>Escócia</span><span><i style="background:var(--rose)"></i>Londres</span><span><i style="background:#f7ebd5"></i>Futebol</span></div>
+<div class="day-panel" id="fullDay"></div>
+</div>
+<div class="section panel panel-pad"><div class="panel-title"><div><h3>Gerenciar compromissos</h3><div class="tiny">Adicione, edite ou remova eventos. Você pode criar eventos recorrentes semanalmente.</div></div></div><div class="event-form open" id="eventFormWrap"><form id="eventForm"><div class="form-grid">
+<div class="field"><label>Nome do evento *</label><input id="evTitle" placeholder="Ex.: Visita ao Edinburgh Castle" required=""/></div>
+<div class="field"><label>Data *</label><input id="evDate" required="" type="date" value=""/></div>
+<div class="field"><label>Início</label><input id="evStart" type="time"/></div><div class="field"><label>Término</label><input id="evEnd" type="time"/></div>
+<div class="field"><label>Categoria</label><select id="evCategory"><option value="personal">Livre / pessoal</option><option value="lesson">Aula</option><option value="travel">Deslocamento</option><option value="london">Londres</option><option value="scotland">Escócia</option><option value="football">Futebol</option></select></div>
+<div class="field"><label>Local</label><input id="evPlace" placeholder="Cidade, endereço ou estação"/></div>
+<div class="field"><label>Repetir</label><select id="evRepeat"><option value="none">Não repetir</option><option value="weekly">Toda semana (mesmo dia)</option><option value="weekdays">Segunda a sexta (até 28/05)</option></select></div>
+<div class="field"><label>Link (opcional)</label><input id="evLink" placeholder="https://..." type="url"/></div>
+<div class="field full"><label>Observações</label><textarea id="evNotes" placeholder="Detalhes, confirmação, referência da reserva..."></textarea></div>
+</div><div class="form-actions"><button class="btn" id="clearForm" type="button">Limpar</button><button class="btn" id="cancelEdit" type="button">Cancelar edição</button><button class="btn primary">Salvar evento</button></div></form></div>
+<div class="event-manage" id="eventList"></div></div>
+</section>
+<section class="page" id="itinerary"><h1 class="page-title">Itinerário</h1><p data-slot="it-intro" class="page-intro">Organize a estrutura da viagem: períodos de atividade, passeios e fins de semana.</p>
+<div class="panel panel-pad"><div class="section-head"><h2 data-slot="it-title">Roteiro da viagem</h2><span class="tag">Roteiro inicial</span></div><div data-slot="it-lists" class="event-manage">
+<ul class="list-clean"><li><b>Dia 1</b><br/>Adicione aqui o seu roteiro.</li></ul>
+<ul class="list-clean"><li><b>Fim de semana</b><br/>Viagens e passeios.</li></ul>
+</div></div>
+<div data-slot="it-rule" class="section panel panel-pad"><h3>Regra da rotina</h3><div class="stats" style="margin:0;box-shadow:none"><div class="stat"><div><b>Manhã</b><small>Atividade principal</small></div></div><div class="stat"><div><b>Tarde</b><small>Passeios e atividades</small></div></div><div class="stat"><div><b>Noite</b><small>Tempo livre / descanso</small></div></div><div class="stat"><div><b>Fins de semana</b><small>Viagens e experiências</small></div></div></div></div>
+<section data-slot="it-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Roteiro</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section></section>
+<section class="page" id="london"><div class="city-hero" style="background-image:url('https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;w=1500&amp;q=85')"><div><h2>Londres</h2><p>História · Arquitetura · Harry Potter</p></div></div><h1 class="page-title">Explorar Londres</h1><p data-slot="london-intro" class="page-intro">Chegada, retorno e passeios por Londres. Adicione aqui as suas datas.</p><div class="attraction-grid" id="londonAttractions"></div><div class="section panel panel-pad"><h3>Links oficiais</h3><div class="link-row"><a href="https://www.wbstudiotour.co.uk/" target="_blank">Harry Potter Studio Tour ↗</a><a href="https://uk.harrypottertheplay.com/" target="_blank">Cursed Child ↗</a><a href="https://www.britishmuseum.org/" target="_blank">British Museum ↗</a><a href="https://www.nhm.ac.uk/" target="_blank">Natural History Museum ↗</a><a href="https://www.sciencemuseum.org.uk/" target="_blank">Science Museum ↗</a><a href="https://www.iwm.org.uk/visits/iwm-london" target="_blank">Imperial War Museum ↗</a></div></div><section data-slot="london-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Londres</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section><div class="guide-wrap">
+<div class="section-head"><div><h2>Conheça Londres</h2><p>Uma capital formada por bairros, história, instituições e culturas muito diferentes.</p></div><a class="btn" href="https://www.visitlondon.com/" rel="noopener" target="_blank">Guia oficial de Londres ↗</a></div>
+<div class="info-intro">
+<div class="info-copy"><h3>Uma cidade de muitas camadas</h3>
+<p>Londres é a capital do Reino Unido e um centro político, financeiro e cultural. A paisagem mistura vestígios romanos, arquitetura medieval, edifícios parlamentares vitorianos e arranha-céus contemporâneos. O rio Tâmisa organiza boa parte da geografia turística: Westminster e South Bank ficam a oeste do centro histórico; a City e a Tower of London concentram marcos mais antigos a leste.</p>
+<p>A cidade é multicultural e multilíngue. Mercados, restaurantes, música, teatros e comunidades de diferentes origens fazem parte da experiência cotidiana. O West End é conhecido pelo teatro comercial, enquanto bairros como Camden, Soho, Notting Hill e Shoreditch têm identidades próprias.</p>
+<div class="culture-note"><b>Dica cultural:</b> em pubs tradicionais, o pedido costuma ser feito no balcão; em transportes, mantenha-se à direita nas escadas rolantes para deixar a passagem livre à esquerda. Igrejas e abadias continuam sendo locais de culto, então verifique restrições durante serviços religiosos.</div>
+</div>
+<div class="info-facts"><div class="info-fact"><b>Idioma</b>Inglês; cidade muito internacional.</div><div class="info-fact"><b>Moeda</b>Libra esterlina (£).</div><div class="info-fact"><b>Áreas para agrupar passeios</b>Westminster, South Bank, City/Tower, Bloomsbury e Kensington.</div><div class="info-fact"><b>Ritmo sugerido</b>Planeje por região para evitar cruzar a cidade várias vezes.</div></div>
+</div>
+<div class="transport-panel">
+<h3>Como se locomover em Londres</h3><p class="guide-card p">A rede é integrada: Underground (Tube), ônibus, Elizabeth line, Overground, DLR, trens suburbanos, barcos no Tâmisa e bicicletas. No centro, caminhar entre atrações próximas costuma ser eficiente; para distâncias maiores, combine Tube e ônibus.</p>
+<div class="transport-grid">
+<div class="transport-item"><b>Underground / Tube</b><p>Rede principal para cruzar a cidade. As zonas tarifárias ajudam a entender o custo; grande parte dos pontos turísticos centrais fica na Zona 1.</p><a href="https://tfl.gov.uk/maps/track" rel="noopener" target="_blank">Mapas TfL ↗</a></div>
+<div class="transport-item"><b>Ônibus e Elizabeth line</b><p>Ônibus são úteis para trajetos curtos e para observar a cidade. A Elizabeth line conecta Heathrow e áreas centrais com estações importantes.</p><a href="https://tfl.gov.uk/plan-a-journey/" rel="noopener" target="_blank">Planejar trajeto ↗</a></div>
+<div class="transport-item"><b>Pagamento</b><p>Contactless ou Oyster são opções usuais de pagamento por aproximação. Use sempre o mesmo cartão/dispositivo na entrada e saída quando aplicável.</p><a href="https://tfl.gov.uk/fares/" rel="noopener" target="_blank">Tarifas e pagamento ↗</a></div>
+</div>
+<div class="link-pills"><a href="https://content.tfl.gov.uk/standard-tube-map.pdf" rel="noopener" target="_blank">Mapa oficial do Tube (PDF) ↗</a><a href="https://tfl.gov.uk/plan-a-journey/" rel="noopener" target="_blank">TfL Journey Planner ↗</a><a href="https://www.visitlondon.com/traveller-information/getting-around-london/london-maps-and-guides/free-london-travel-maps" rel="noopener" target="_blank">Mapas de ônibus, DLR e rios ↗</a></div>
+</div>
+<div class="section-head"><div><h2>Principais lugares e experiências</h2><p>Contexto histórico, o que observar e acesso a informações oficiais.</p></div></div>
+<div class="guide-grid">
+<article class="guide-card"><img alt="Westminster" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Westminster · História política</div><h3>Big Ben e Parlamento</h3><p>O Palácio de Westminster abriga as duas câmaras do Parlamento britânico. Big Ben é o nome do grande sino da Elizabeth Tower, embora seja usado popularmente para se referir à torre e ao relógio. A margem do Tâmisa oferece uma das vistas mais reconhecíveis da cidade.</p><div class="guide-links"><a href="https://www.parliament.uk/visiting/" target="_blank">Visitas ao Parlamento ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palace+of+Westminster+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Westminster Abbey" src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Westminster · Patrimônio</div><h3>Westminster Abbey</h3><p>Igreja gótica ligada a coroações, casamentos reais e memoriais de figuras importantes da história britânica. Continua sendo um local religioso ativo; horários turísticos podem mudar em dias de cerimônias.</p><div class="guide-links"><a href="https://www.westminster-abbey.org/visit-us" target="_blank">Visitar e ingressos ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Westminster+Abbey+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Tower of London" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">City · Fortaleza real</div><h3>Tower of London</h3><p>Complexo fortificado com quase mil anos de história, usado como palácio, fortaleza e prisão. Hoje é conhecido também por guardar as Joias da Coroa. Reserve tempo para as muralhas e exposições internas.</p><div class="guide-links"><a href="https://www.hrp.org.uk/tower-of-london/" target="_blank">Site oficial ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Tower+of+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Tower Bridge" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Tâmisa · Engenharia</div><h3>Tower Bridge</h3><p>Ponte basculante vitoriana inaugurada no século XIX. É possível atravessar gratuitamente pela passagem pública; a exposição paga permite conhecer as passarelas elevadas e as antigas salas de máquinas.</p><div class="guide-links"><a href="https://www.towerbridge.org.uk/" target="_blank">Exposição e horários ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Tower+Bridge+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="British Museum" src="https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Bloomsbury · Museu</div><h3>British Museum</h3><p>Acervo dedicado à história humana em diferentes continentes e períodos. Entre os destaques estão a Pedra de Roseta, coleções do Egito antigo e esculturas gregas. A entrada geral costuma ser gratuita, mas exposições especiais podem exigir ingresso.</p><div class="guide-links"><a href="https://www.britishmuseum.org/visit" target="_blank">Planejar visita ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=British+Museum+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="St Paul's" src="https://images.unsplash.com/photo-1564399579883-451a5d44ec08?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">City · Arquitetura</div><h3>St Paul's Cathedral</h3><p>Obra-prima de Christopher Wren, reconstruída após o Grande Incêndio de 1666. Sua cúpula domina o horizonte da City. A visita inclui nave, cripta e galerias da cúpula, sujeitas a condições e horários.</p><div class="guide-links"><a href="https://www.stpauls.co.uk/visit" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=St+Pauls+Cathedral+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Natural History Museum" src="https://images.unsplash.com/photo-1566127992631-137a642a90f4?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">South Kensington · Museu</div><h3>Natural History Museum</h3><p>Museu dedicado à vida na Terra, biodiversidade, geologia e evolução. O edifício em estilo românico é uma atração por si só. Verifique reservas de entrada gratuita e exposições temporárias.</p><div class="guide-links"><a href="https://www.nhm.ac.uk/visit.html" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Natural+History+Museum+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Science Museum" src="https://images.unsplash.com/photo-1561214115-f2f134cc4912?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">South Kensington · Opcional</div><h3>Science Museum</h3><p>Explora ciência, medicina, indústria, espaço e tecnologia por meio de objetos históricos e exposições interativas. É uma das opções de museu que você considera incluir, sem necessidade de encaixar tudo no roteiro.</p><div class="guide-links"><a href="https://www.sciencemuseum.org.uk/visit" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Science+Museum+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Imperial War Museum" src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Lambeth · Opcional</div><h3>Imperial War Museum</h3><p>Aborda os conflitos modernos e seus efeitos sobre sociedades e indivíduos. As galerias combinam objetos, documentos e testemunhos. É outra opção considerada, não uma visita obrigatória.</p><div class="guide-links"><a href="https://www.iwm.org.uk/visits/iwm-london" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Imperial+War+Museum+London" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="West End theatre" src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">West End · Teatro</div><h3>Harry Potter and the Cursed Child</h3><p>Peça teatral ambientada no universo de Harry Potter, apresentada no West End. Confira formato da sessão, duração, intervalos, classificação indicativa e regras do teatro antes de comprar.</p><div class="guide-links"><a href="https://uk.harrypottertheplay.com/" target="_blank">Site e ingressos ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palace+Theatre+London" target="_blank">Palace Theatre ↗</a></div></div></article>
+<article class="guide-card"><img alt="Harry Potter Studio Tour" src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Leavesden · Experiência</div><h3>Warner Bros. Studio Tour</h3><p>Experiência fora do centro de Londres dedicada à produção dos filmes: cenários, figurinos, adereços e efeitos. Não fica no centro; reserve uma parte significativa do dia e planeje o transporte com antecedência.</p><div class="guide-links"><a href="https://www.wbstudiotour.co.uk/" target="_blank">Ingressos e transporte ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Warner+Bros+Studio+Tour+London" target="_blank">Mapa ↗</a></div></div></article>
+</div>
+<div class="section panel panel-pad"><h3>Mapa de atrações por região</h3><p class="editor-hint">Mapa interativo para visualizar os principais pontos e organizar passeios por proximidade.</p><iframe class="map-frame" loading="lazy" src="https://www.google.com/maps?q=London+UK+tourist+attractions&amp;output=embed" title="Mapa de atrações de Londres"></iframe><div class="map-caption">Use o mapa para visualizar regiões e abrir rotas. Confira sempre o trajeto e o horário atual no planejador oficial TfL.</div><div class="link-pills"><a href="https://www.visitlondon.com/things-to-do/london-attractions-map" target="_blank">Mapa turístico oficial ↗</a><a href="https://tfl.gov.uk/plan-a-journey/" target="_blank">Rotas em transporte público ↗</a></div></div>
+</div></section>
+<section class="page" id="manchester"><div class="city-hero" style="background-image:url('https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&amp;fit=crop&amp;w=1500&amp;q=85')"><div><h2>Manchester</h2><p>Estudos · História industrial · Futebol</p></div></div><h1 class="page-title">Explorar Manchester</h1><p data-slot="man-intro" class="page-intro">Base de estudos ou hospedagem. Adicione aqui as suas anotações.</p><div class="attraction-grid" id="manAttractions"></div><div class="section panel panel-pad"><h3>Futebol</h3><p data-slot="man-football">Anote aqui jogos, ingressos e horários que quiser acompanhar.</p><div class="link-row"><a href="https://www.manutd.com/" target="_blank">Manchester United ↗</a><a href="https://www.mancity.com/" target="_blank">Manchester City ↗</a><a href="https://www.nationalfootballmuseum.com/" target="_blank">National Football Museum ↗</a></div></div><section data-slot="man-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Manchester</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section><div class="guide-wrap">
+<div class="section-head"><div><h2>Conheça Manchester</h2><p>Uma cidade industrial, universitária, musical e profundamente ligada ao futebol.</p></div><a class="btn" href="https://www.visitmanchester.com/" rel="noopener" target="_blank">Guia oficial de Manchester ↗</a></div>
+<div class="info-intro">
+<div class="info-copy"><h3>Da Revolução Industrial à cultura contemporânea</h3>
+<p>Manchester teve papel central na Revolução Industrial: o algodão, os canais, as ferrovias e as fábricas transformaram a cidade em um dos grandes centros industriais do século XIX. Essa herança aparece em armazéns de tijolo, canais e antigos edifícios industriais reaproveitados como espaços culturais.</p>
+<p>Hoje, Manchester é também uma cidade universitária e criativa, conhecida por música, vida noturna, esporte e diversidade cultural. O futebol tem enorme presença social, com dois clubes mundialmente conhecidos: Manchester United e Manchester City. O centro é relativamente compacto e muitas atrações podem ser combinadas a pé.</p>
+<div class="culture-note"><b>Dica cultural:</b> reserve tempo para explorar Northern Quarter, cafés independentes, lojas de música e arte urbana. Em dia de jogo, o transporte e a circulação perto dos estádios podem ficar mais movimentados; confira o horário e o acesso divulgado pelo clube.</div>
+</div>
+<div class="info-facts"><div class="info-fact"><b>Identidade</b>Herança industrial, música, universidades e futebol.</div><div class="info-fact"><b>Moeda</b>Libra esterlina (£).</div><div class="info-fact"><b>Região</b>Greater Manchester, com municípios conectados por trem, ônibus e tram.</div><div class="info-fact"><b>Roteiro</b>Centro a pé; tram para áreas mais afastadas.</div></div>
+</div>
+<div class="transport-panel">
+<h3>Como se locomover em Manchester</h3><p>A rede Bee Network integra ônibus e Metrolink (tram); trens conectam a cidade a outras localidades da região e do Reino Unido. O centro é caminhável e há ônibus gratuitos circulando por pontos centrais. Para chegar do aeroporto, há trem direto a Manchester Piccadilly, além de tram e ônibus.</p>
+<div class="transport-grid">
+<div class="transport-item"><b>Metrolink</b><p>Tram útil para Trafford, Salford Quays, Etihad Campus e conexões com bairros. Consulte linha, paradas e zonas antes de embarcar.</p><a href="https://tfgm.com/ways-to-travel/tram/network-map" target="_blank">Mapa oficial do tram ↗</a></div>
+<div class="transport-item"><b>Ônibus Bee Network</b><p>Boa cobertura da Grande Manchester. No centro, serviços gratuitos conectam estações e áreas comerciais.</p><a href="https://tfgm.com/maps" target="_blank">Mapas de ônibus e rede ↗</a></div>
+<div class="transport-item"><b>Pagamento e planejamento</b><p>O guia Bee Network explica pagamento contactless, embarque e opções para visitantes. Verifique tarifas e condições perto da viagem.</p><a href="https://tfgm.com/plan-a-journey/visitor-guide" target="_blank">Guia do visitante ↗</a></div>
+</div>
+<div class="link-pills"><a href="https://tfgm.com/maps" target="_blank">Mapa geral Bee Network ↗</a><a href="https://tfgm.com/plan-a-journey" target="_blank">Planejar trajeto ↗</a><a href="https://www.nationalrail.co.uk/" target="_blank">Trens nacionais ↗</a><a href="https://www.manchesterairport.co.uk/getting-to-and-from/" target="_blank">Transporte do aeroporto ↗</a></div>
+</div>
+<div class="section-head"><div><h2>Principais lugares e experiências</h2><p>Uma seleção para aproveitar as tardes depois das aulas e o fim de semana de 15 de maio.</p></div></div>
+<div class="guide-grid">
+<article class="guide-card"><img alt="John Rylands Library" src="https://images.unsplash.com/photo-1514214246283-d427a95c5d2f?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Deansgate · Arquitetura</div><h3>John Rylands Library</h3><p>Biblioteca histórica em estilo neogótico, inaugurada no início do século XX. O interior impressiona por seus arcos, vitrais e salas de leitura; consulte horários e eventuais fechamentos antes de ir.</p><div class="guide-links"><a href="https://www.library.manchester.ac.uk/rylands/" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=John+Rylands+Library+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Manchester Cathedral" src="https://images.unsplash.com/photo-1518998053901-5348d3961a04?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Centro · Patrimônio</div><h3>Manchester Cathedral</h3><p>Igreja histórica no coração da cidade, próxima ao River Irwell e ao Medieval Quarter. Observe a arquitetura, os vitrais e a relação com a história cívica de Manchester.</p><div class="guide-links"><a href="https://www.manchestercathedral.org/" target="_blank">Site oficial ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Cathedral" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Northern Quarter" src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Centro · Cultura urbana</div><h3>Northern Quarter</h3><p>Área conhecida por murais, lojas independentes, cafés, bares e espaços de música. É uma boa região para caminhar sem roteiro rígido e observar a cena criativa local.</p><div class="guide-links"><a href="https://www.visitmanchester.com/" target="_blank">Guia da cidade ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Northern+Quarter+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Castlefield" src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Castlefield · História industrial</div><h3>Castlefield</h3><p>Área de canais, pontes e armazéns que ajuda a entender o passado industrial e a importância dos transportes de Manchester. Ótima para uma caminhada junto à água.</p><div class="guide-links"><a href="https://www.visitmanchester.com/" target="_blank">Informações turísticas ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Castlefield+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Science and Industry Museum" src="https://images.unsplash.com/photo-1520637836862-4d197d17c35a?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Castlefield · Museu</div><h3>Science and Industry Museum</h3><p>Conta como as inovações de Manchester influenciaram o mundo, com foco em indústria, ciência, transporte e tecnologia. A visita complementa a caminhada por Castlefield.</p><div class="guide-links"><a href="https://www.scienceandindustrymuseum.org.uk/visit" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Science+and+Industry+Museum+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Manchester Museum" src="https://images.unsplash.com/photo-1554907984-15263bfd63bd?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Universidade · Museu</div><h3>Manchester Museum</h3><p>Museu universitário com coleções de arqueologia, história natural e culturas do mundo. Pode ser uma opção para uma tarde, conforme interesse e tempo disponível.</p><div class="guide-links"><a href="https://www.museum.manchester.ac.uk/" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Manchester+Museum" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Old Trafford" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Trafford · Futebol</div><h3>Old Trafford</h3><p>Estádio do Manchester United, conhecido como Theatre of Dreams. Tour e museu dependem de calendário, obras e disponibilidade; dias de partida alteram a logística da região.</p><div class="guide-links"><a href="https://www.manutd.com/en/visit-old-trafford" target="_blank">Visitas oficiais ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Old+Trafford+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Etihad Stadium" src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Etihad Campus · Futebol</div><h3>Etihad Stadium</h3><p>Casa do Manchester City e parte de um complexo esportivo maior. Consulte os tours oficiais e o calendário do estádio; a estação Etihad Campus do Metrolink facilita o acesso.</p><div class="guide-links"><a href="https://www.mancity.com/tours" target="_blank">Tours oficiais ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Etihad+Stadium+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="National Football Museum" src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Exchange Square · Futebol</div><h3>National Football Museum</h3><p>Explora a história social e cultural do futebol, com objetos, histórias e exposições interativas. Fica no centro, próximo a Manchester Victoria.</p><div class="guide-links"><a href="https://www.nationalfootballmuseum.com/" target="_blank">Visitar ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=National+Football+Museum+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Salford Quays" src="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Salford · Cultura e mídia</div><h3>Salford Quays e MediaCityUK</h3><p>Antigas docas transformadas em distrito de mídia, lazer e cultura. A área reúne waterfront, The Lowry e espaços ligados à BBC e ITV; o Metrolink conecta ao centro.</p><div class="guide-links"><a href="https://www.visitsalford.info/" target="_blank">Guia de Salford ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Salford+Quays+Manchester" target="_blank">Mapa ↗</a></div></div></article>
+</div>
+<div class="section panel panel-pad"><h3>Mapa de atrações e estádios</h3><iframe class="map-frame" loading="lazy" src="https://www.google.com/maps?q=Manchester+UK+attractions+Old+Trafford+Etihad&amp;output=embed" title="Mapa de atrações de Manchester"></iframe><div class="link-pills"><a href="https://tfgm.com/maps" target="_blank">Mapas oficiais Bee Network ↗</a><a href="https://tfgm.com/plan-a-journey" target="_blank">Planejar transporte ↗</a></div></div>
+</div></section>
+<section class="page" id="edinburgh"><div class="city-hero" style="background-image:url('https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=1500&amp;q=85')"><div><h2>Edimburgo</h2><p>Castelo · Centro histórico · Paisagens</p></div></div><h1 class="page-title">Explorar Edimburgo</h1><p data-slot="edi-intro" class="page-intro">Atrações e arquitetura. Adicione aqui as suas datas.</p><div class="attraction-grid" id="ediAttractions"></div><div class="section panel panel-pad"><h3>Links oficiais</h3><div class="link-row"><a href="https://www.edinburghcastle.scot/" target="_blank">Edinburgh Castle ↗</a><a href="https://www.edinburgh.org/" target="_blank">Visit Edinburgh ↗</a><a href="https://www.rct.uk/visit/palace-of-holyroodhouse" target="_blank">Palace of Holyroodhouse ↗</a></div></div><section data-slot="edi-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Edimburgo</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section><div class="guide-wrap">
+<div class="section-head"><div><h2>Conheça Edimburgo</h2><p>Capital escocesa de castelo, pedra vulcânica, ruas medievais e paisagens abertas.</p></div><a class="btn" href="https://edinburgh.org/" rel="noopener" target="_blank">Guia oficial de Edimburgo ↗</a></div>
+<div class="info-intro">
+<div class="info-copy"><h3>Uma capital compacta e histórica</h3>
+<p>Edimburgo se desenvolveu entre a Cidade Velha medieval e a Cidade Nova georgiana, conjuntos reconhecidos como Patrimônio Mundial. O castelo ocupa uma rocha vulcânica e domina o horizonte; a Royal Mile desce em direção ao Palace of Holyroodhouse. Ruas estreitas, closes (passagens), escadarias e mirantes revelam a topografia singular da cidade.</p>
+<p>A cultura escocesa aparece na música tradicional, literatura, festivais, arquitetura e identidade própria dentro do Reino Unido. O inglês é amplamente falado; o Scots e o gaélico escocês também fazem parte do patrimônio linguístico. O clima pode mudar rapidamente, então vale levar uma camada impermeável mesmo em meses mais amenos.</p>
+<div class="culture-note"><b>Conforme sua preferência:</b> o roteiro de Edimburgo prioriza o castelo, ruas históricas, mirantes, jardins e caminhadas externas — sem incluir visitas a museus.</div>
+</div>
+<div class="info-facts"><div class="info-fact"><b>Identidade</b>Capital da Escócia; Cidade Velha e Cidade Nova históricas.</div><div class="info-fact"><b>Moeda</b>Libra esterlina (£); notas escocesas circulam localmente.</div><div class="info-fact"><b>Terreno</b>Centro com colinas, escadarias e ruas de pedra.</div><div class="info-fact"><b>Roteiro</b>Boa parte do centro pode ser explorada a pé.</div></div>
+</div>
+<div class="transport-panel">
+<h3>Como se locomover em Edimburgo</h3><p>O centro histórico é caminhável, mas as subidas e descidas podem tornar os trajetos mais lentos. Ônibus urbanos Lothian cobrem amplamente a cidade; o tram liga o aeroporto ao centro e segue até Leith/Newhaven. A estação Edinburgh Waverley fica central, entre Old Town e New Town.</p>
+<div class="transport-grid">
+<div class="transport-item"><b>Tram</b><p>Conecta o aeroporto ao centro, Haymarket, St Andrew Square e Leith/Newhaven. É útil para chegada/saída e deslocamentos lineares.</p><a href="https://edinburghtrams.com/plan-journey/route-maps-stops" target="_blank">Mapa e paradas ↗</a></div>
+<div class="transport-item"><b>Ônibus Lothian</b><p>Rede extensa para bairros e pontos turísticos. Confira linhas, horários e opções de pagamento no planejador oficial.</p><a href="https://www.lothianbuses.com/" target="_blank">Lothian Buses ↗</a></div>
+<div class="transport-item"><b>Trem</b><p>Edinburgh Waverley é a principal estação central para serviços intermunicipais; Haymarket também atende a parte oeste do centro.</p><a href="https://www.nationalrail.co.uk/" target="_blank">National Rail ↗</a></div>
+</div>
+<div class="link-pills"><a href="https://edinburghtrams.com/plan-journey/route-maps-stops" target="_blank">Mapa oficial do tram ↗</a><a href="https://www.lothianbuses.com/maps-and-times/" target="_blank">Mapas e horários de ônibus ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh+Waverley+Station" target="_blank">Edinburgh Waverley no mapa ↗</a><a href="https://www.visitscotland.com/" target="_blank">VisitScotland ↗</a></div>
+</div>
+<div class="section-head"><div><h2>Lugares para conhecer ao ar livre</h2><p>Seleção alinhada ao seu plano: castelo, arquitetura, ruas, jardins e vistas.</p></div></div>
+<div class="guide-grid">
+<article class="guide-card"><img alt="Edinburgh Castle" src="https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Castle Rock · Prioridade</div><h3>Edinburgh Castle</h3><p>Fortaleza histórica sobre uma rocha vulcânica, com vistas panorâmicas e papel central na história escocesa. O complexo reúne edifícios militares e reais; reserve ingresso com antecedência e considere ao menos duas horas para a visita.</p><div class="guide-links"><a href="https://www.edinburghcastle.scot/plan-your-visit/" target="_blank">Planejar visita ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Edinburgh+Castle" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Royal Mile" src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Old Town · Rua histórica</div><h3>Royal Mile</h3><p>Sequência de ruas históricas que liga o castelo ao Palace of Holyroodhouse. Ao longo do percurso há closes, igrejas, edifícios antigos, lojas e pátios. Explore também as vielas laterais, não apenas o eixo principal.</p><div class="guide-links"><a href="https://edinburgh.org/neighbourhoods/old-town/" target="_blank">Old Town — guia ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Royal+Mile+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Victoria Street" src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Old Town · Arquitetura</div><h3>Victoria Street e Grassmarket</h3><p>Rua curva e colorida que desce até Grassmarket, antiga praça de mercado e local de encontros. A área tem lojas independentes, cafés e vistas para o castelo.</p><div class="guide-links"><a href="https://edinburgh.org/" target="_blank">Guia da cidade ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Victoria+Street+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Calton Hill" src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Centro · Mirante</div><h3>Calton Hill</h3><p>Colina com monumentos neoclássicos e uma vista ampla sobre o centro, o castelo e o Firth of Forth. A subida é relativamente curta, mas há trechos inclinados e degraus.</p><div class="guide-links"><a href="https://edinburgh.org/" target="_blank">Informações da cidade ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Calton+Hill+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Arthur's Seat" src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Holyrood Park · Natureza</div><h3>Arthur's Seat</h3><p>Antigo vulcão e ponto elevado no Holyrood Park, com vistas sobre a cidade e a região. É uma caminhada ao ar livre que exige calçado adequado, atenção ao clima e avaliação do percurso conforme tempo e condições.</p><div class="guide-links"><a href="https://www.historicenvironment.scot/visit-a-place/places/holyrood-park/" target="_blank">Holyrood Park ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Arthurs+Seat+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Dean Village" src="https://images.unsplash.com/photo-1506377585622-bedcbb027afc?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Water of Leith · Bairro</div><h3>Dean Village</h3><p>Antigo núcleo de moinhos junto ao Water of Leith, conhecido por casas de pedra e paisagem ribeirinha. É uma área residencial tranquila; respeite a privacidade e mantenha-se nos caminhos públicos.</p><div class="guide-links"><a href="https://edinburgh.org/" target="_blank">Guia oficial ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Dean+Village+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Princes Street Gardens" src="https://images.unsplash.com/photo-1515238152791-8216bfdf89a7?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">New Town · Jardins</div><h3>Princes Street Gardens</h3><p>Parque central situado entre a Cidade Velha e a Cidade Nova, com gramados, monumentos e vistas marcantes do castelo. Uma pausa agradável entre passeios urbanos.</p><div class="guide-links"><a href="https://www.edinburgh.gov.uk/parks-open-spaces" target="_blank">Parques municipais ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Princes+Street+Gardens+Edinburgh" target="_blank">Mapa ↗</a></div></div></article>
+<article class="guide-card"><img alt="Palace of Holyroodhouse" src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&amp;fit=crop&amp;w=400&amp;q=75"/><div class="guide-body"><div class="guide-kicker">Royal Mile · Residência real</div><h3>Palace of Holyroodhouse</h3><p>Residência oficial do monarca britânico na Escócia, localizada no extremo leste da Royal Mile. Mesmo que a visita interna não faça parte do plano, a área externa e o contexto do palácio ajudam a compreender a história real escocesa.</p><div class="guide-links"><a href="https://www.rct.uk/visit/palace-of-holyroodhouse" target="_blank">Informações oficiais ↗</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Palace+of+Holyroodhouse" target="_blank">Mapa ↗</a></div></div></article>
+</div>
+<div class="section panel panel-pad"><h3>Mapa de Edimburgo e pontos externos</h3><iframe class="map-frame" loading="lazy" src="https://www.google.com/maps?q=Edinburgh+Castle+Royal+Mile+Calton+Hill+Dean+Village&amp;output=embed" title="Mapa de atrações de Edimburgo"></iframe><div class="link-pills"><a href="https://edinburgh.org/" target="_blank">Mapa e guia da cidade ↗</a><a href="https://edinburghtrams.com/plan-journey/route-maps-stops" target="_blank">Mapa do tram ↗</a><a href="https://www.lothianbuses.com/maps-and-times/" target="_blank">Mapa de ônibus ↗</a></div></div>
+</div></section>
+<section class="page" id="experiences"><h1 class="page-title">Experiências especiais</h1><p data-slot="exp-intro" class="page-intro">Experiências que merecem prioridade no planejamento.</p><div data-slot="exp-grid" class="experience-grid">
+<article class="experience"><img src="https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA</span><h3>Evento esportivo</h3><p>Adicione aqui uma partida ou evento que você quer assistir.</p></div></article>
+<article class="experience"><img src="https://images.unsplash.com/photo-1509927083803-4bd519298ac4?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA</span><h3>Passeio ou tour</h3><p>Adicione aqui um passeio, museu ou tour.</p></div></article>
+<article class="experience"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&amp;fit=crop&amp;w=900&amp;q=80"/><div class="body"><span class="tag">EXPERIÊNCIA · NOITE</span><h3>Teatro ou show</h3><p>Adicione aqui um espetáculo ou programa noturno.</p></div></article>
+</div><section data-slot="exp-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Inspiração e experiências</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section></section>
+<section class="page" id="logistics"><h1 class="page-title">Voos &amp; reservas</h1><p data-slot="lg-intro" class="page-intro">Registre seus voos, hospedagens e reservas.</p>
+<div data-slot="lg-flights" class="event-manage"><div class="panel panel-pad"><h3>Ida</h3><ul class="list-clean"><li>Adicione data, horário e voo.</li></ul></div><div class="panel panel-pad"><h3>Volta</h3><ul class="list-clean"><li>Adicione data, horário e voo.</li></ul></div></div>
+<div data-slot="lg-price" class="section panel panel-pad"><h3>Valor da passagem</h3><div style="font:600 30px 'Playfair Display';color:var(--navy)">—</div><p class="tiny">Registre este e outros gastos na página Orçamento.</p></div>
+<section data-slot="lg-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Transporte e logística</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section></section>
+<section class="page" id="prep"><h1 class="page-title">Preparação da viagem</h1><p class="page-intro">Checklist pré-viagem. Marque os itens conforme forem concluídos.</p><div class="panel panel-pad"><div class="panel-title"><h3>Progresso</h3><b id="prepCount">0 / 8</b></div><div style="height:8px;background:#e9e2d7;border-radius:9px;overflow:hidden"><div id="prepBar" style="height:100%;width:0;background:var(--wine)"></div></div><div id="prepList" style="margin-top:14px;display:grid;grid-template-columns:repeat(2,1fr);gap:4px"></div></div><section data-slot="prep-favs" class="favorites-panel"><div class="favorites-panel-head"><div><h3>Favoritos · Planejamento</h3><p class="favorites-subtitle">Guarde aqui os links importantes desta aba.</p></div><span class="favorites-count">0 links</span></div><div class="favorites-grid"></div></section></section>
+<section class="page" id="editorHub">
+<h1 class="page-title">Editor completo</h1>
+<p class="page-intro">Edite o conteúdo do site sem mexer no HTML: atrações, fotos, endereços, links, horários e checklists.</p>
+<div class="editor-hub">
+<div class="editor-tabs">
+<button class="active" data-editor-tab="attractionsPane">Atrações &amp; lugares</button>
+<button data-editor-tab="photosPane">Fotografias</button>
+<button data-editor-tab="linksPane">Links</button>
+<button data-editor-tab="tasksPane">Checklists</button>
+<button data-editor-tab="eventsPane">Horários &amp; agenda</button>
+</div>
+<div class="editor-pane active" id="attractionsPane">
+<h3>Cadastro de atração ou lugar</h3>
+<p class="editor-hint">Inclua nome, descrição, endereço, link oficial e uma foto. Os itens aparecem na página da cidade escolhida.</p>
+<form id="placeEditorForm"><div class="editor-grid">
+<div class="editor-field"><label>Cidade / página</label><select id="placeCity"><option value="london">Londres</option><option value="manchester">Manchester</option><option value="edinburgh">Edimburgo</option></select></div>
+<div class="editor-field"><label>Nome da atração *</label><input id="placeName" placeholder="Ex.: Tower Bridge" required=""/></div>
+<div class="editor-field full"><label>Descrição</label><textarea id="placeDescription" placeholder="O que deseja visitar ou fazer?"></textarea></div>
+<div class="editor-field full"><label>Endereço / localização</label><input id="placeAddress" placeholder="Endereço, bairro, estação ou cidade"/></div>
+<div class="editor-field"><label>Link / site oficial</label><input id="placeUrl" placeholder="https://..." type="url"/></div>
+<div class="editor-field"><label>URL da fotografia</label><input id="placeImageUrl" placeholder="https://..." type="url"/></div>
+<div class="editor-field"><label>Ou enviar fotografia do dispositivo</label><input accept="image/*" id="placeImageFile" type="file"/></div>
+<div class="editor-field"><label>Categoria</label><select id="placeType"><option>Atração</option><option>Museu</option><option>Restaurante</option><option>Estádio</option><option>Transporte</option><option>Hospedagem</option><option>Outro</option></select></div>
+</div><div class="editor-preview" id="placeImagePreview" style="display:none"><img alt="Prévia da foto" id="placePreviewImg"/><small class="editor-hint">Prévia da fotografia selecionada.</small></div>
+<div class="editor-actions"><button class="btn" id="placeReset" type="button">Limpar</button><button class="btn primary">Salvar atração</button></div></form>
+<div class="section-head" style="margin-top:20px"><div><h3>Itens cadastrados</h3><p>Edite ou exclua qualquer atração adicionada por você.</p></div></div><div class="editor-records" id="placeRecords"></div>
+</div>
+<div class="editor-pane" id="photosPane">
+<h3>Gerenciar fotografias do site</h3><p class="editor-hint">Troque imagens de capa, destinos e experiências. Pode colar uma URL ou enviar um arquivo de imagem.</p>
+<form id="photoEditorForm"><div class="editor-grid">
+<div class="editor-field"><label>Área do site</label><select id="photoSlot">
+<option value="homeHero">Capa principal — Visão geral</option><option value="londonHero">Capa — Londres</option><option value="manchesterHero">Capa — Manchester</option><option value="edinburghHero">Capa — Edimburgo</option>
+<option value="destinationLondon">Cartão de destino — Londres</option><option value="destinationManchester">Cartão de destino — Manchester</option><option value="destinationEdinburgh">Cartão de destino — Edimburgo</option>
+<option value="experienceFootball">Experiência — Futebol</option><option value="experienceStudio">Experiência — Harry Potter Studio</option><option value="experienceCursed">Experiência — Cursed Child</option>
+</select></div>
+<div class="editor-field"><label>URL da nova imagem</label><input id="photoUrl" placeholder="https://..." type="url"/></div>
+<div class="editor-field"><label>Enviar imagem do dispositivo</label><input accept="image/*" id="photoFile" type="file"/></div>
+</div><div class="editor-preview" id="photoPreview" style="display:none"><img alt="Prévia" id="photoPreviewImg"/><small class="editor-hint">A imagem será aplicada ao local escolhido.</small></div>
+<div class="editor-actions"><button class="btn" id="photoReset" type="button">Limpar</button><button class="btn primary">Aplicar fotografia</button></div></form>
+<div class="editor-hint">Dica: imagens enviadas são redimensionadas e guardadas neste navegador. Para compartilhar em outro dispositivo, exporte o backup do site.</div>
+<div class="editor-records" id="photoRecords"></div>
+</div>
+<div class="editor-pane" id="linksPane">
+<h3>Links e endereços úteis</h3><p class="editor-hint">Cadastre sites oficiais, mapas, páginas de ingressos, reservas ou qualquer URL relacionada à viagem.</p>
+<form id="linkEditorForm"><div class="editor-grid">
+<div class="editor-field"><label>Nome do link *</label><input id="linkName" placeholder="Ex.: Comprar ingresso do castelo" required=""/></div>
+<div class="editor-field"><label>Categoria</label><select id="linkCity"><option value="general">Geral</option><option value="london">Londres</option><option value="manchester">Manchester</option><option value="edinburgh">Edimburgo</option><option value="travel">Transporte / viagem</option></select></div>
+<div class="editor-field full"><label>URL *</label><input id="linkUrl" placeholder="https://..." required="" type="url"/></div>
+<div class="editor-field full"><label>Endereço físico / observação</label><input id="linkAddress" placeholder="Endereço ou nota curta (opcional)"/></div>
+</div><div class="editor-actions"><button class="btn" id="linkReset" type="button">Limpar</button><button class="btn primary">Adicionar link</button></div></form>
+<div class="editor-records" id="linkRecords"></div>
+</div>
+<div class="editor-pane" id="tasksPane">
+<h3>Gerenciar checklists</h3><p class="editor-hint">Crie tarefas de preparação ou itens para visitar. Marque como concluído no próprio editor ou nas páginas correspondentes.</p>
+<form id="taskEditorForm"><div class="editor-grid">
+<div class="editor-field"><label>Lista</label><select id="taskGroup"><option value="prep">Preparação da viagem</option><option value="london">Londres</option><option value="manchester">Manchester</option><option value="edinburgh">Edimburgo</option></select></div>
+<div class="editor-field"><label>Nome do item *</label><input id="taskName" placeholder="Ex.: Comprar adaptador de tomada" required=""/></div>
+<div class="editor-field full"><label>Detalhes (opcional)</label><input id="taskDetail" placeholder="Prazo, observação ou informação"/></div>
+</div><div class="editor-actions"><button class="btn" id="taskReset" type="button">Limpar</button><button class="btn primary">Adicionar à lista</button></div></form>
+<div class="editor-records" id="taskRecords"></div>
+</div>
+<div class="editor-pane" id="eventsPane">
+<h3>Horários e compromissos</h3><p class="editor-hint">O formulário completo de eventos já permite definir data, início, término, local, categoria, link, observações e repetição. Acesse-o abaixo.</p>
+<button class="btn primary" id="openCalendarEditor">Abrir calendário e editor de horários ↗</button>
+<div class="editor-hint">Você pode criar blocos como “Aula — 09:00 às 12:30”, visitas com horários específicos, trem, futebol e atividades noturnas. Os horários ainda não confirmados devem permanecer como estimativas.</div>
+</div>
+</div>
+<div class="editor-actions" style="justify-content:space-between;margin-top:14px">
+<button class="btn" id="exportSiteBackup">↓ Exportar backup das edições</button>
+<label class="btn" style="cursor:pointer">↑ Importar backup <input accept="application/json" id="importSiteBackup" style="display:none" type="file"/></label>
+<button class="btn danger" id="resetSiteCustom">Restaurar personalizações adicionadas</button>
+</div>
+<p class="editor-hint">As alterações ficam neste navegador. Exporte o backup periodicamente para não perder fotos, links, atrações e checklists personalizados.</p>
+</section>
+<section class="page" id="budget">
+<h1 class="page-title">Orçamento</h1>
+<p class="page-intro">Registre gastos previstos e pagos. Gastos em libra ou euro são convertidos para reais com a cotação que você definir na aba “Cotações e meta”.</p>
+<div id="budWarn" class="bud-warn" hidden></div>
+<div data-pane="resumo">
+<div class="bud-kpis" id="budKpis"></div>
+<div class="panel panel-pad" style="margin-top:14px"><div class="bud-h">Uso da meta</div><div id="budGoal"></div></div>
+<div class="bud-grid2"><div class="panel panel-pad"><div class="bud-h">Por categoria</div><div id="budByCat"></div></div><div class="panel panel-pad"><div class="bud-h">Por cidade</div><div id="budByCity"></div></div></div>
+</div>
+<div data-pane="gastos">
+<div class="panel panel-pad"><div class="bud-h" id="bFormTitle">Novo gasto</div>
+<form id="bForm" class="bud-form" autocomplete="off">
+<label class="bud-f w2"><span>Descrição</span><input id="bDesc" placeholder="Ex.: Trem Londres → Manchester"/></label>
+<label class="bud-f"><span>Categoria</span><select id="bCat"></select></label>
+<label class="bud-f"><span>Cidade</span><select id="bCity"></select></label>
+<label class="bud-f"><span>Valor</span><input id="bAmount" inputmode="decimal" placeholder="0,00"/></label>
+<label class="bud-f"><span>Moeda</span><select id="bCur"><option>BRL</option><option>GBP</option><option>EUR</option></select></label>
+<label class="bud-f"><span>Cotação própria (opcional)</span><input id="bRate" inputmode="decimal" placeholder="usa a geral se vazio"/></label>
+<label class="bud-f"><span>Status</span><select id="bStatus"><option value="previsto">Previsto</option><option value="pago">Pago</option></select></label>
+<label class="bud-f"><span>Data (opcional)</span><input id="bDate" type="date"/></label>
+<div class="bud-f" style="align-content:end;display:flex;gap:6px;flex-wrap:wrap"><button class="btn primary" id="bSubmit" type="submit">Adicionar</button><button class="btn" id="bCancel" type="button" hidden>Cancelar</button></div>
+</form><div id="bMsg" class="bud-msg"></div></div>
+<div class="panel panel-pad" style="margin-top:14px">
+<div class="bud-filters"><input id="fQ" placeholder="Buscar…"/><select id="fCat"></select><select id="fStatus"><option value="">Todos os status</option><option value="previsto">Previsto</option><option value="pago">Pago</option></select><button class="btn" id="bCsv" type="button">↓ Exportar CSV</button></div>
+<div class="bud-table-wrap"><table class="bud-table"><thead><tr><th>Data</th><th>Descrição</th><th>Categoria</th><th>Cidade</th><th class="r">Valor</th><th class="r">Em R$</th><th>Status</th><th></th></tr></thead><tbody id="bBody"></tbody></table></div>
+<div id="bFoot" class="bud-foot"></div></div>
+</div>
+<div data-pane="cotacoes">
+<div class="panel panel-pad"><div class="bud-h">Cotações que você define</div>
+<div class="bud-form bud-rates">
+<label class="bud-f"><span>1 libra (GBP) = ? reais</span><input id="rGBP" inputmode="decimal" placeholder="ex.: 7,00"/></label>
+<label class="bud-f"><span>1 euro (EUR) = ? reais</span><input id="rEUR" inputmode="decimal" placeholder="ex.: 6,00"/></label>
+<label class="bud-f"><span>Acréscimo IOF/spread (%)</span><input id="rFee" inputmode="decimal" placeholder="0"/></label>
+<label class="bud-f"><span>Meta de orçamento (R$)</span><input id="rGoal" inputmode="decimal" placeholder="opcional"/></label>
+</div>
+<div class="bud-hint">Use a taxa que você espera efetivamente pagar (cartão, Wise, casa de câmbio). O acréscimo vale para gastos em moeda estrangeira que não tenham cotação própria. Ao preencher a “Cotação própria” de um gasto, ela é usada como está, sem acréscimo.</div></div>
+<div class="panel panel-pad" style="margin-top:14px"><div class="bud-h">Backup do orçamento</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="bExport" type="button">↓ Exportar backup (.json)</button><label class="btn" style="cursor:pointer">↑ Importar backup<input id="bImport" type="file" accept="application/json" hidden/></label><button class="btn danger" id="bReset" type="button">Apagar orçamento</button></div></div>
+</div>
+</section>
+<section class="page" id="today">
+<h1 class="page-title">Hoje</h1>
+<p class="page-intro">Contagem regressiva, agenda do dia e próximos compromissos da viagem.</p>
+<div id="tdHero" class="td-hero"></div>
+<div class="bud-grid2"><div class="panel panel-pad"><div class="bud-h">Hoje</div><div id="tdToday"></div></div><div class="panel panel-pad"><div class="bud-h">Próximos eventos</div><div id="tdNext"></div></div></div>
+<div class="panel panel-pad" style="margin-top:14px"><div class="bud-h">Preparação</div><div id="tdPrep"></div></div>
+</section>
+<section class="page" id="settings">
+<h1 class="page-title">Configurações</h1>
+<p class="page-intro">Datas da viagem, seus dados e uso offline. Tudo fica salvo neste navegador.</p>
+<div class="panel panel-pad"><div class="bud-h">Datas da viagem</div>
+<div class="bud-form"><label class="bud-f"><span>Início</span><input type="date" id="stStart"/></label><label class="bud-f"><span>Fim</span><input type="date" id="stEnd"/></label></div>
+<div class="bud-hint" id="stMsg">Usadas na contagem regressiva, na página Hoje e na Visão geral.</div></div>
+<div class="panel panel-pad" style="margin-top:14px"><div class="bud-h">Meus dados</div>
+<div class="bud-hint" style="margin:0 0 10px">Exporta tudo (eventos, checklist, orçamento, edições e datas) em um arquivo .json para guardar ou levar a outro aparelho. Importar substitui os dados deste navegador.</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dtExport" type="button">↓ Exportar meus dados</button><label class="btn" style="cursor:pointer">↑ Importar meus dados<input id="dtImport" type="file" accept="application/json" hidden/></label><button class="btn danger" id="dtErase" type="button">Apagar dados deste navegador</button></div>
+<div class="bud-msg" id="dtMsg"></div></div>
+<div class="panel panel-pad" style="margin-top:14px"><div class="bud-h">Uso offline</div>
+<div id="offStatus" class="bud-hint" style="margin:0 0 10px"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" id="offPrep" type="button">Preparar para uso offline</button><span id="offProg" class="bud-hint" style="margin:0"></span></div>
+<div class="bud-hint">No celular, abra o menu do navegador e escolha “Adicionar à tela inicial” ou “Instalar app”.</div></div>
+</section>
+</main></div>
+<script>
+/* Conteúdo pessoal opcional: blocos marcados com data-slot são substituídos pelo que foi importado em Configurações. */
+(function(){
+  var pad=function(n){return n<10?'0'+n:''+n},d=new Date(),ymd=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  try{var st=JSON.parse(localStorage.getItem('uk27-settings-v1')||'{}')||{};window.UKDEFAULT=/^\d{4}-\d{2}-\d{2}$/.test(st.start||'')?st.start:ymd}catch(e){window.UKDEFAULT=ymd}
+  var en=null;try{en=JSON.parse(localStorage.getItem('uk27-settings-v1')||'{}').end}catch(e){}
+  window.UKEND=function(){var p=/^\d{4}-\d{2}-\d{2}$/.test(en||'')?en.split('-'):null;return p?new Date(+p[0],+p[1]-1,+p[2],12):new Date(d.getFullYear()+1,d.getMonth(),d.getDate(),12)};
+  var map=null;try{map=JSON.parse(localStorage.getItem('uk27-slots-v1')||'null')}catch(e){}
+  if(!map||typeof map!=='object')return;
+  function clean(html){
+    var t=document.createElement('template');t.innerHTML=html;
+    t.content.querySelectorAll('script,iframe,object,embed,link,meta,base,form,style').forEach(function(n){n.remove()});
+    t.content.querySelectorAll('*').forEach(function(n){
+      Array.prototype.slice.call(n.attributes).forEach(function(a){
+        var v=a.value.replace(/[\s\u0000-\u001f]/g,'').toLowerCase();
+        if(/^on/i.test(a.name)||((a.name==='href'||a.name==='xlink:href')&&/^(javascript|data|vbscript):/.test(v))||(a.name==='src'&&/^(javascript|vbscript):/.test(v)))n.removeAttribute(a.name);
+      });
+    });
+    return t.innerHTML;
+  }
+  document.querySelectorAll('[data-slot]').forEach(function(el){var h=map[el.getAttribute('data-slot')];if(typeof h==='string')el.innerHTML=clean(h)});
+})();
+</script>
+<script>
+const EVENT_KEY='uk27-editorial-dashboard-events',CHECK_KEY='uk27-editorial-dashboard-checks';
+const seed=[
+].map((a,i)=>({id:'seed'+i,date:a[0],title:a[1],start:a[2],end:a[3],category:a[4],place:a[5],notes:a[6],seed:true}));
+let events=JSON.parse(localStorage.getItem(EVENT_KEY)||'null')||seed,view='month',selected=window.UKDEFAULT,cursor=new Date(+window.UKDEFAULT.slice(0,4),+window.UKDEFAULT.slice(5,7)-1,1),editing=null;
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0'),iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`,dateOf=s=>{let [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)},esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){localStorage.setItem(EVENT_KEY,JSON.stringify(events))}
+function eventsOn(d){return events.filter(e=>e.date===d).sort((a,b)=>(a.start||'').localeCompare(b.start||''))}
+function weekStart(s){let d=dateOf(s);d.setDate(d.getDate()-((d.getDay()+6)%7));return d}
+function monthName(d){return d.toLocaleDateString('pt-BR',{month:'long',year:'numeric'})}
+function renderCalendar(target,full=false){
+ let root=$(target);root.innerHTML='';let label=full?'fullMonthLabel':'monthLabel';$(label).textContent=view==='month'?monthName(cursor):view==='week'?'Semana de '+dateOf(selected).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'}):dateOf(selected).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+ if(view==='day'){let box=document.createElement('div');box.style.gridColumn='1/-1';box.style.padding='12px';box.innerHTML=`<b>${dateOf(selected).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</b>`;eventsOn(selected).forEach(e=>box.innerHTML+=`<div class="day-event"><time>${e.start||'—'}</time><span>${esc(e.title)}</span></div>`);root.append(box);return}
+ let dates=[];if(view==='month'){['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(w=>{let h=document.createElement('div');h.className='weekday';h.textContent=w;root.append(h)});let f=new Date(cursor.getFullYear(),cursor.getMonth(),1,12),st=new Date(f);st.setDate(1-((f.getDay()+6)%7));for(let i=0;i<42;i++){let d=new Date(st);d.setDate(st.getDate()+i);dates.push(d)}}else{let st=weekStart(selected);for(let i=0;i<7;i++){let d=new Date(st);d.setDate(st.getDate()+i);dates.push(d)}['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'].forEach(w=>{let h=document.createElement('div');h.className='weekday';h.textContent=w;root.append(h)})}
+ dates.forEach(d=>{let key=iso(d),cell=document.createElement('div');cell.className='cal-cell'+(d.getMonth()!==cursor.getMonth()&&view==='month'?' out':'')+(key===selected?' selected':'');cell.innerHTML=`<div class="cal-num">${d.getDate()}</div>`;eventsOn(key).forEach(e=>{let chip=document.createElement('button');chip.className='cal-event cat-'+e.category;chip.textContent=(e.start?e.start+' ':'')+e.title;chip.title=e.title;chip.onclick=ev=>{ev.stopPropagation();selected=key;renderSelectedDay();renderAllCalendars()};cell.append(chip)});cell.onclick=()=>{selected=key;$('datePicker').value=key;renderSelectedDay();renderAllCalendars()};root.append(cell)})
+}
+function renderSelectedDay(){let arr=eventsOn(selected),markup=`<h4>${dateOf(selected).toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</h4>`;if(!arr.length)markup+='<div class="tiny">Dia livre — nenhum compromisso cadastrado.</div>';arr.forEach(e=>markup+=`<div class="day-event"><time>${e.start||'—'}${e.end?'–'+e.end:''}</time><span>${esc(e.title)}${e.place?' · '+esc(e.place):''}</span></div>`);$('selectedDay').innerHTML=markup;$('fullDay').innerHTML=markup}
+function renderAllCalendars(){renderCalendar('miniCalendar');renderCalendar('fullCalendar',true);document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));}
+function renderEvents(){let arr=events.slice().sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));$('eventList').innerHTML=arr.map(e=>`<div class="event-row"><div><b>${esc(e.title)}</b><small>${dateOf(e.date).toLocaleDateString('pt-BR')} · ${e.start||'sem horário'} · ${esc(e.place||'')}</small></div><div><button class="btn" data-edit="${e.id}">Editar</button> <button class="btn danger" data-delete="${e.id}">Excluir</button></div></div>`).join('');$('eventList').querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>editEvent(b.dataset.edit));$('eventList').querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>deleteEvent(b.dataset.delete))}
+function clearForm(){editing=null;$('eventForm').reset();$('evDate').value=selected;$('eventFormWrap').classList.add('open')}
+function editEvent(id){let e=events.find(x=>x.id===id);if(!e)return;editing=id;$('evTitle').value=e.title;$('evDate').value=e.date;$('evStart').value=e.start||'';$('evEnd').value=e.end||'';$('evCategory').value=e.category;$('evPlace').value=e.place||'';$('evNotes').value=e.notes||'';$('evLink').value=e.link||'';$('evRepeat').value='none';$('eventFormWrap').classList.add('open');document.getElementById('calendarPage').scrollIntoView({behavior:'smooth'})}
+function deleteEvent(id){if(!confirm('Excluir este evento?'))return;events=events.filter(e=>e.id!==id);save();renderAllCalendars();renderSelectedDay();renderEvents()}
+$('eventForm').onsubmit=e=>{e.preventDefault();let obj={id:editing||'ev'+Date.now(),date:$('evDate').value,title:$('evTitle').value.trim(),start:$('evStart').value,end:$('evEnd').value,category:$('evCategory').value,place:$('evPlace').value.trim(),notes:$('evNotes').value.trim(),link:$('evLink').value.trim()};let dates=[obj.date],repeat=$('evRepeat').value;if(repeat!=='none'){let d=dateOf(obj.date);while(true){d.setDate(d.getDate()+7);if(d>window.UKEND())break;if(repeat==='weekdays'&&[0,6].includes(d.getDay()))continue;dates.push(iso(d))}if(repeat==='weekdays'){let d=dateOf(obj.date);while(d<=window.UKEND()){if(d>=dateOf(obj.date)&&![0,6].includes(d.getDay())&&iso(d)!==obj.date)dates.push(iso(d));d.setDate(d.getDate()+1)}}}
+ if(editing){events=events.map(x=>x.id===editing?obj:x)}else dates.forEach((d,i)=>events.push({...obj,id:obj.id+(i?'-'+i:''),date:d}));selected=obj.date;cursor=dateOf(selected);$('datePicker').value=selected;save();renderAllCalendars();renderSelectedDay();renderEvents();clearForm()};
+$('clearForm').onclick=clearForm;$('cancelEdit').onclick=()=>{$('eventFormWrap').classList.remove('open');editing=null};
+function changePeriod(n){if(view==='month')cursor.setMonth(cursor.getMonth()+n);else{let d=dateOf(selected);d.setDate(d.getDate()+n*(view==='week'?7:1));selected=iso(d);cursor=d;$('datePicker').value=selected}renderAllCalendars();renderSelectedDay()}
+['prevMonth','calPrev'].forEach(id=>$(id).onclick=()=>changePeriod(-1));['nextMonth','calNext'].forEach(id=>$(id).onclick=()=>changePeriod(1));
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>{view=b.dataset.view;renderAllCalendars()});
+$('datePicker').onchange=()=>{selected=$('datePicker').value;cursor=dateOf(selected);renderAllCalendars();renderSelectedDay()};
+$('goTrip').onclick=()=>{selected=window.UKDEFAULT;cursor=dateOf(selected);$('datePicker').value=selected;view='month';renderAllCalendars();renderSelectedDay()};
+$('quickAdd').onclick=$('addFromCalendar').onclick=()=>{document.querySelector('[data-page="calendarPage"]').click();clearForm();$('evDate').value=selected};
+document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>document.querySelector(`[data-page="${b.dataset.goto}"]`).click());
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>{document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.page).classList.add('active');document.querySelectorAll('.nav button').forEach(n=>n.classList.toggle('active',n===b));window.scrollTo({top:0,behavior:'smooth'})});
+function checks(container,arr,key){let saved=JSON.parse(localStorage.getItem(CHECK_KEY)||'{}');let city=key==='london'?'London':key==='manchester'?'Manchester':'Edinburgh';$(container).innerHTML=arr.map((a,i)=>{let q=encodeURIComponent(a[0]+' '+city),maps='https://www.google.com/maps/search/?api=1&query='+q,search='https://www.google.com/search?q='+q;return `<div class="attraction"><h4>${a[0]}</h4><p>${a[1]}</p><div class="guide-links" style="margin:5px 0 8px"><a href="${search}" target="_blank" rel="noopener">Informações e site ↗</a><a href="${maps}" target="_blank" rel="noopener">Mapa e endereço ↗</a></div><label><input type="checkbox" data-check="${key}-${i}" ${saved[key+'-'+i]?'checked':''}> Visitado / concluído</label></div>`}).join('')}
+checks('londonAttractions',[
+['Big Ben e Parlamento','Cartão-postal de Westminster.'],['Westminster Abbey','Abadia histórica e local de coroações.'],['Buckingham Palace','Residência real; observar a programação.'],['Tower of London','Castelo e história da monarquia.'],['Tower Bridge','Ponte histórica sobre o Tâmisa.'],['St Paul’s Cathedral','Catedral monumental.'],['Trafalgar Square e Covent Garden','Praças, cultura e vida urbana.'],['British Museum','Museu de história das civilizações.'],['Natural History Museum','História natural e exposições.'],['Science Museum (opcional)','Ciência e tecnologia.'],['Imperial War Museum (opcional)','História dos conflitos.'],['Harry Potter Studio Tour','Experiência prioritária; reservar ingresso.'],['Cursed Child','Espetáculo à noite; reservar sessão.']
+],'london');
+checks('manAttractions',[
+['John Rylands Library','Biblioteca histórica de arquitetura neogótica.'],['Manchester Cathedral','Catedral histórica no centro.'],['Northern Quarter','Arte urbana, cafés e lojas independentes.'],['Castlefield','Canais e herança industrial.'],['Salford Quays / MediaCityUK','Área moderna à beira d’água.'],['Manchester Museum','Arqueologia, história natural e culturas.'],['Science and Industry Museum','Revolução Industrial e tecnologia.'],['National Football Museum','História do futebol.'],['Manchester Art Gallery','Arte britânica e coleções variadas.'],['Old Trafford','Estádio do Manchester United.'],['Etihad Stadium','Estádio do Manchester City.'],['Jogo em Manchester','Assistir a pelo menos uma partida em dia de semana.']
+],'manchester');
+checks('ediAttractions',[
+['Edinburgh Castle','Prioridade principal: visitar o castelo.'],['Royal Mile','Eixo histórico da cidade antiga.'],['Victoria Street','Rua histórica e fotogênica.'],['Calton Hill','Mirante e monumentos.'],['Arthur’s Seat (opcional)','Caminhada e vista panorâmica.'],['Dean Village','Bairro histórico junto ao rio.'],['Princes Street Gardens','Jardins no centro da cidade.'],['Palace of Holyroodhouse (externo)','Conhecer a área externa.'],['Scott Monument (externo)','Monumento e arquitetura.']
+],'edinburgh');
+const prep=(()=>{try{const a=JSON.parse(localStorage.getItem('uk27-prep-items')||'null');if(Array.isArray(a)&&a.length&&a.every(x=>typeof x==='string'))return a}catch(e){}return ["Verificar passaporte e a autorização de entrada (ETA)", "Contratar seguro viagem", "Reservar passagens aéreas", "Reservar hospedagem", "Contratar eSIM ou chip internacional", "Organizar câmbio e cartão internacional", "Comprar mala e itens essenciais", "Planejar trens e deslocamentos entre cidades", "Reservar ingressos e experiências", "Baixar mapas e documentos para uso offline"]})();
+function renderPrep(){let s=JSON.parse(localStorage.getItem(CHECK_KEY)||'{}'),n=prep.filter((x,i)=>s['prep-'+i]).length;$('prepList').innerHTML=prep.map((x,i)=>`<label class="task ${s['prep-'+i]?'done':''}"><input type="checkbox" data-check="prep-${i}" ${s['prep-'+i]?'checked':''}><span>${x}</span></label>`).join('');let pct=Math.round(n/prep.length*100);$('prepBar').style.width=pct+'%';$('prepCount').textContent=n+' / '+prep.length;$('progressText').textContent=pct+'%';$('progressNumber').textContent=pct+'%';$('progressRing').style.background=`conic-gradient(#477c58 0 ${pct}%,#e8e2d6 ${pct}%)`}
+document.addEventListener('change',e=>{if(!e.target.matches('[data-check]'))return;let s=JSON.parse(localStorage.getItem(CHECK_KEY)||'{}');s[e.target.dataset.check]=e.target.checked;localStorage.setItem(CHECK_KEY,JSON.stringify(s));renderPrep();let box=e.target.closest('.attraction');if(box)box.querySelector('label').style.textDecoration=e.target.checked?'line-through':'none'});
+function exportICS(){let lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//UK 2027 Travel Planner//PT-BR'];events.forEach(e=>{let start=(e.date.replaceAll('-',''))+(e.start? 'T'+e.start.replace(':','')+'00':'');let end=(e.date.replaceAll('-',''))+(e.end?'T'+e.end.replace(':','')+'00':e.start?'T'+e.start.replace(':','')+'00':'');lines.push('BEGIN:VEVENT','UID:'+e.id+'@uk2027planner','DTSTART;TZID=Europe/London:'+start,'DTEND;TZID=Europe/London:'+end,'SUMMARY:'+e.title.replace(/[,;]/g,' '),'DESCRIPTION:'+(e.notes||'').replace(/[,;]/g,' '),'LOCATION:'+(e.place||'').replace(/[,;]/g,' '),'END:VEVENT')});lines.push('END:VCALENDAR');let blob=new Blob([lines.join('\r\n')],{type:'text/calendar'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='reino-unido-2027.ics';a.click();URL.revokeObjectURL(url)}
+$('exportIcs').onclick=exportICS;
+renderPrep();renderAllCalendars();renderSelectedDay();renderEvents();
+</script>
+<script>
+/* Editor visual do site: textos, imagens, links, endereços e atrações */
+(function(){
+ const STORE='uk27-site-content-v1';
+ const $=id=>document.getElementById(id);
+ let editing=false;
+ const editableSelector='h1,h2,h3,h4,p,li,.brand-mark,.brand small,.eyebrow,.crumb,.stat b,.stat small,.destination strong,.destination small,.experience h3,.experience p,.tag,.side-note b';
+ function snapshot(){
+   const texts=[...document.querySelectorAll(editableSelector)].map((el,i)=>({i,html:el.innerHTML}));
+   const imgs=[...document.images].map((el,i)=>({i,src:el.getAttribute('src')||''}));
+   const links=[...document.querySelectorAll('a')].map((el,i)=>({i,href:el.getAttribute('href')||'',text:el.textContent}));
+   const grids=[...document.querySelectorAll('.attraction-grid')].map((el,i)=>({i,html:el.innerHTML}));
+   const custom=[...document.querySelectorAll('[data-custom-link]')].map(el=>el.outerHTML);
+   localStorage.setItem(STORE,JSON.stringify({texts,imgs,links,grids,custom}));
+ }
+ function restore(){
+   try{
+    const d=JSON.parse(localStorage.getItem(STORE)||'null'); if(!d)return;
+    [...document.querySelectorAll(editableSelector)].forEach((el,i)=>{if(d.texts?.[i])el.innerHTML=d.texts[i].html});
+    [...document.images].forEach((el,i)=>{if(d.imgs?.[i]?.src)el.setAttribute('src',d.imgs[i].src)});
+    [...document.querySelectorAll('a')].forEach((el,i)=>{if(d.links?.[i]){el.setAttribute('href',d.links[i].href);}});
+    [...document.querySelectorAll('.attraction-grid')].forEach((el,i)=>{if(d.grids?.[i])el.innerHTML=d.grids[i].html});
+   }catch(e){console.warn('Não foi possível restaurar as personalizações.',e)}
+ }
+ function enable(){
+   editing=true; document.body.classList.add('site-editing');
+   $('siteEditorBar').style.display='flex'; $('siteEditToggle').textContent='✓ Sair da edição';
+   document.querySelectorAll(editableSelector).forEach(el=>{el.contentEditable='true';el.classList.add('edit-target')});
+   document.querySelectorAll('img').forEach(el=>el.classList.add('edit-image'));
+   document.querySelectorAll('a').forEach(el=>el.classList.add('edit-link'));
+   document.querySelectorAll('.attraction').forEach(addRemoveButton);
+ }
+ function disable(){
+   editing=false;document.body.classList.remove('site-editing');
+   $('siteEditorBar').style.display='none';$('siteEditToggle').textContent='✎ Editar site';
+   document.querySelectorAll('[contenteditable="true"]').forEach(el=>{el.removeAttribute('contenteditable');el.classList.remove('edit-target')});
+   document.querySelectorAll('.edit-image,.edit-link').forEach(el=>el.classList.remove('edit-image','edit-link'));
+   snapshot();
+ }
+ function addRemoveButton(card){
+   if(card.querySelector('.remove-attraction'))return;
+   let b=document.createElement('button');b.type='button';b.className='remove-attraction';b.textContent='Remover item';b.style.cssText='display:none;margin-top:8px;border:1px solid #d8b8b8;background:#fff4f2;color:#963d3d;border-radius:7px;padding:5px 8px;font-size:10px';
+   b.onclick=()=>{if(confirm('Remover esta atração?')){card.remove();snapshot()}};
+   card.append(b);
+   if(editing)b.style.display='inline-block';
+ }
+ function promptForNewAttraction(){
+   const city=prompt('Em qual página deseja adicionar? Digite: Londres, Manchester ou Edimburgo');
+   if(!city)return;
+   const map={'londres':'londonAttractions','manchester':'manAttractions','edimburgo':'ediAttractions'};
+   const gridId=map[city.trim().toLowerCase()];
+   if(!gridId){alert('Cidade não reconhecida.');return}
+   const name=prompt('Nome da atração:');if(!name)return;
+   const desc=prompt('Descrição curta:')||'';
+   const address=prompt('Endereço ou localização (opcional):')||'';
+   const url=prompt('Link oficial (opcional, começando por https://):')||'';
+   const card=document.createElement('div');card.className='attraction';
+   card.innerHTML='<h4></h4><p></p>'+(address?'<p class="custom-address"></p>':'')+
+     (url?'<a target="_blank" rel="noopener"></a>':'')+
+     '<label><input type="checkbox"> Visitado / concluído</label>';
+   card.querySelector('h4').textContent=name;card.querySelector('p').textContent=desc;
+   if(address)card.querySelector('.custom-address').textContent='Endereço: '+address;
+   if(url){let a=card.querySelector('a');a.href=url;a.textContent='Abrir link ↗'}
+   $(gridId).append(card);addRemoveButton(card);snapshot();
+ }
+ function promptForNewLink(){
+   const target=prompt('Em qual página deseja inserir o link? Londres, Manchester, Edimburgo ou Experiências');
+   if(!target)return;
+   const map={'londres':'london','manchester':'manchester','edimburgo':'edinburgh','experiências':'experiences'};
+   const page=map[target.trim().toLowerCase()];
+   if(!page){alert('Página não reconhecida.');return}
+   const label=prompt('Texto que aparecerá no link:');if(!label)return;
+   const url=prompt('Endereço do link (URL completa):');if(!url)return;
+   const section=document.querySelector('#'+page+' .link-row')||document.querySelector('#'+page+' .panel');
+   if(!section){alert('Não encontrei uma área de links nessa página.');return}
+   let a=document.createElement('a');a.href=url;a.target='_blank';a.rel='noopener';a.textContent=label+' ↗';a.dataset.customLink='1';section.append(a);snapshot();
+ }
+ document.addEventListener('click',function(e){
+   if(!editing)return;
+   const img=e.target.closest('img');
+   if(img){e.preventDefault();e.stopPropagation();const next=prompt('Cole a URL da nova imagem:',img.getAttribute('src')||'');if(next){img.src=next;snapshot()}return}
+   const a=e.target.closest('a');
+   if(a){e.preventDefault();e.stopPropagation();const label=prompt('Texto do link:',a.textContent);if(label!==null)a.textContent=label;const url=prompt('URL do link:',a.getAttribute('href')||'');if(url!==null)a.href=url;snapshot();return}
+ },true);
+ document.addEventListener('input',function(e){if(editing&&e.target.matches('[contenteditable="true"]'))snapshot()});
+ $('siteEditToggle').addEventListener('click',()=>editing?disable():enable());
+ $('finishSiteEdit').addEventListener('click',disable);
+ $('addAttraction').addEventListener('click',promptForNewAttraction);
+ $('addCustomLink').addEventListener('click',promptForNewLink);
+ restore();
+ // Add a compact, clear editing affordance and styles.
+ const style=document.createElement('style');style.textContent=`
+ .site-editing .edit-target{outline:1px dashed #b88b54;outline-offset:3px;border-radius:3px;cursor:text}
+ .site-editing .edit-image{outline:3px solid #b88b54;outline-offset:-3px;cursor:pointer}
+ .site-editing .edit-link{outline:1px dashed #b88b54;outline-offset:2px;cursor:pointer}
+ .site-editing .remove-attraction{display:inline-block!important}
+ `;document.head.append(style);
+})();
+</script>
+<script>
+(function(){
+ const K='uk27-deep-editor-v2', $=id=>document.getElementById(id);
+ let db=JSON.parse(localStorage.getItem(K)||'null')||{places:[],photos:{},links:[],tasks:[]}, editingPlace=null, uploadPlace=null, uploadPhoto=null;
+ const save=()=>{localStorage.setItem(K,JSON.stringify(db));renderAll()};
+ const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cityName={london:'Londres',manchester:'Manchester',edinburgh:'Edimburgo'};
+ function compressFile(file,cb){if(!file)return;let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let scale=Math.min(1,1400/img.width),canvas=document.createElement('canvas');canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);cb(canvas.toDataURL('image/jpeg',.82))};img.src=reader.result};reader.readAsDataURL(file)}
+ function renderPlaces(){let root=$('placeRecords');if(!db.places.length){root.innerHTML='<div class="editor-empty">Nenhuma atração personalizada cadastrada ainda.</div>';return}
+ root.innerHTML=db.places.map(p=>`<div class="editor-record"><img src="${esc(p.image||'')}" onerror="this.style.visibility='hidden'" alt=""><div><b>${esc(p.name)} · ${cityName[p.city]}</b><small>${esc(p.address||p.description||'Sem endereço/descrição')} ${p.url?'· '+esc(p.url):''}</small></div><div class="record-actions"><button class="btn" data-place-edit="${p.id}">Editar</button> <button class="btn danger" data-place-del="${p.id}">Excluir</button></div></div>`).join('');
+ root.querySelectorAll('[data-place-edit]').forEach(b=>b.onclick=()=>editPlace(b.dataset.placeEdit));root.querySelectorAll('[data-place-del]').forEach(b=>b.onclick=()=>{if(confirm('Excluir esta atração?')){db.places=db.places.filter(x=>x.id!==b.dataset.placeDel);save()}})}
+ function renderPlaceCards(){
+  Object.keys(cityName).forEach(city=>{let grid=$(city==='london'?'londonAttractions':city==='manchester'?'manAttractions':'ediAttractions');if(!grid)return;grid.querySelectorAll('[data-deep-place]').forEach(x=>x.remove());
+   db.places.filter(p=>p.city===city).forEach(p=>{let card=document.createElement('article');card.className='attraction';card.dataset.deepPlace=p.id;card.innerHTML=`${p.image?`<img src="${esc(p.image)}" alt="" style="width:100%;height:110px;object-fit:cover;border-radius:8px;margin-bottom:8px">`:''}<h4>${esc(p.name)}</h4><p>${esc(p.description||'')}</p>${p.address?`<p><b>Endereço:</b> ${esc(p.address)}</p>`:''}${p.url?`<p><a href="${esc(p.url)}" target="_blank" rel="noopener">Abrir site / reserva ↗</a></p>`:''}<label><input type="checkbox" data-deep-check="${p.id}" ${p.done?'checked':''}> Visitado / concluído</label><div style="display:flex;gap:5px;margin-top:8px"><button class="btn" data-card-edit="${p.id}">Editar</button><button class="btn danger" data-card-del="${p.id}">Remover</button></div>`;grid.append(card)});
+  });
+  document.querySelectorAll('[data-card-edit]').forEach(b=>b.onclick=()=>editPlace(b.dataset.cardEdit));document.querySelectorAll('[data-card-del]').forEach(b=>b.onclick=()=>{db.places=db.places.filter(p=>p.id!==b.dataset.cardDel);save()});document.querySelectorAll('[data-deep-check]').forEach(c=>c.onchange=()=>{let p=db.places.find(p=>p.id===c.dataset.deepCheck);if(p){p.done=c.checked;save()}});
+ }
+ function editPlace(id){let p=db.places.find(x=>x.id===id);if(!p)return;editingPlace=id;$('placeCity').value=p.city;$('placeName').value=p.name;$('placeDescription').value=p.description||'';$('placeAddress').value=p.address||'';$('placeUrl').value=p.url||'';$('placeImageUrl').value=p.image&&!p.image.startsWith('data:')?p.image:'';$('placeType').value=p.type||'Atração';uploadPlace=p.image||null;showPreview('placeImagePreview','placePreviewImg',p.image);$('placeEditorForm').scrollIntoView({behavior:'smooth'})}
+ function resetPlace(){$('placeEditorForm').reset();editingPlace=null;uploadPlace=null;$('placeImagePreview').style.display='none'}
+ function renderLinks(){let root=$('linkRecords');if(!db.links.length){root.innerHTML='<div class="editor-empty">Nenhum link personalizado cadastrado.</div>';return}root.innerHTML=db.links.map(l=>`<div class="editor-record"><div style="font-size:22px;text-align:center">↗</div><div><b>${esc(l.name)} · ${esc(l.city)}</b><small>${esc(l.url)} ${l.address?'· '+esc(l.address):''}</small></div><div class="record-actions"><button class="btn" data-link-edit="${l.id}">Editar</button> <button class="btn danger" data-link-del="${l.id}">Excluir</button></div></div>`).join('');root.querySelectorAll('[data-link-edit]').forEach(b=>{b.onclick=()=>{let l=db.links.find(x=>x.id===b.dataset.linkEdit);$('linkName').value=l.name;$('linkCity').value=l.city;$('linkUrl').value=l.url;$('linkAddress').value=l.address||'';db.links=db.links.filter(x=>x.id!==l.id);renderLinks()}});root.querySelectorAll('[data-link-del]').forEach(b=>b.onclick=()=>{db.links=db.links.filter(x=>x.id!==b.dataset.linkDel);save()})}
+ function renderTasks(){let root=$('taskRecords');root.innerHTML=db.tasks.length?db.tasks.map(t=>`<div class="editor-record"><div style="font-size:20px;text-align:center">${t.done?'☑':'□'}</div><div><b>${esc(t.name)} · ${esc(t.group)}</b><small>${esc(t.detail||'')}</small></div><div class="record-actions"><button class="btn" data-task-toggle="${t.id}">${t.done?'Desmarcar':'Concluir'}</button> <button class="btn" data-task-edit="${t.id}">Editar</button> <button class="btn danger" data-task-del="${t.id}">Excluir</button></div></div>`).join(''):'<div class="editor-empty">Nenhum item personalizado nas checklists.</div>';
+ root.querySelectorAll('[data-task-toggle]').forEach(b=>b.onclick=()=>{let t=db.tasks.find(x=>x.id===b.dataset.taskToggle);t.done=!t.done;save()});root.querySelectorAll('[data-task-del]').forEach(b=>b.onclick=()=>{db.tasks=db.tasks.filter(x=>x.id!==b.dataset.taskDel);save()});root.querySelectorAll('[data-task-edit]').forEach(b=>b.onclick=()=>{let t=db.tasks.find(x=>x.id===b.dataset.taskEdit);$('taskGroup').value=t.group;$('taskName').value=t.name;$('taskDetail').value=t.detail||'';db.tasks=db.tasks.filter(x=>x.id!==t.id);renderTasks()})}
+ const photoSlots={homeHero:()=>document.querySelector('#overview .hero'),londonHero:()=>document.querySelector('#london .city-hero'),manchesterHero:()=>document.querySelector('#manchester .city-hero'),edinburghHero:()=>document.querySelector('#edinburgh .city-hero'),destinationLondon:()=>document.querySelectorAll('.destination img')[0],destinationManchester:()=>document.querySelectorAll('.destination img')[1],destinationEdinburgh:()=>document.querySelectorAll('.destination img')[2],experienceFootball:()=>document.querySelectorAll('.experience img')[0],experienceStudio:()=>document.querySelectorAll('.experience img')[1],experienceCursed:()=>document.querySelectorAll('.experience img')[2]};
+ function setPhoto(slot,src){db.photos[slot]=src;applyPhotos();save()}
+ function applyPhotos(){Object.entries(db.photos).forEach(([slot,src])=>{let el=photoSlots[slot]?.();if(!el)return;if(el.tagName==='IMG')el.src=src;else el.style.backgroundImage=`linear-gradient(90deg,rgba(13,30,47,.58),rgba(13,30,47,.08)),url("${src}")`})}
+ function showPreview(box,img,src){if(!src){$(box).style.display='none';return}$(box).style.display='flex';$(img).src=src}
+ function renderPhotos(){let root=$('photoRecords');root.innerHTML=Object.keys(photoSlots).map(k=>{let el=photoSlots[k](),src=db.photos[k]||(el?.tagName==='IMG'?el.src:(el?.style.backgroundImage||'').replace(/^.*url\(["']?([^"')]+)["']?\).*$/,'$1'));return `<div class="editor-record"><img src="${esc(src||'')}" onerror="this.style.visibility='hidden'"><div><b>${k}</b><small>${db.photos[k]?'Imagem personalizada':'Imagem padrão do layout'}</small></div><button class="btn" data-photo-use="${k}">Selecionar</button></div>`}).join('');root.querySelectorAll('[data-photo-use]').forEach(b=>b.onclick=()=>{$('photoSlot').value=b.dataset.photoUse;$('photoUrl').value=db.photos[b.dataset.photoUse]||'';showPreview('photoPreview','photoPreviewImg',$('photoUrl').value||undefined)})}
+ function renderAll(){renderPlaces();renderPlaceCards();renderLinks();renderTasks();renderPhotos();applyPhotos()}
+ document.querySelectorAll('[data-editor-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-editor-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.editor-pane').forEach(x=>x.classList.toggle('active',x.id===b.dataset.editorTab))});
+ $('placeImageFile').onchange=e=>compressFile(e.target.files[0],src=>{uploadPlace=src;showPreview('placeImagePreview','placePreviewImg',src)});
+ $('placeImageUrl').oninput=()=>{if($('placeImageUrl').value) {uploadPlace=$('placeImageUrl').value;showPreview('placeImagePreview','placePreviewImg',uploadPlace)}};
+ $('placeEditorForm').onsubmit=e=>{e.preventDefault();let obj={id:editingPlace||'place'+Date.now(),city:$('placeCity').value,name:$('placeName').value.trim(),description:$('placeDescription').value.trim(),address:$('placeAddress').value.trim(),url:$('placeUrl').value.trim(),image:uploadPlace||$('placeImageUrl').value.trim(),type:$('placeType').value,done:db.places.find(x=>x.id===editingPlace)?.done||false};if(editingPlace)db.places=db.places.map(x=>x.id===editingPlace?obj:x);else db.places.push(obj);resetPlace();save()};
+ $('placeReset').onclick=resetPlace;
+ $('photoFile').onchange=e=>compressFile(e.target.files[0],src=>{uploadPhoto=src;showPreview('photoPreview','photoPreviewImg',src)});
+ $('photoUrl').oninput=()=>{uploadPhoto=$('photoUrl').value;showPreview('photoPreview','photoPreviewImg',uploadPhoto)};
+ $('photoReset').onclick=()=>{$('photoEditorForm').reset();uploadPhoto=null;$('photoPreview').style.display='none'};
+ $('photoEditorForm').onsubmit=e=>{e.preventDefault();let src=uploadPhoto||$('photoUrl').value.trim();if(!src){alert('Informe uma URL ou selecione um arquivo de imagem.');return}setPhoto($('photoSlot').value,src);$('photoEditorForm').reset();uploadPhoto=null;$('photoPreview').style.display='none'};
+ $('linkEditorForm').onsubmit=e=>{e.preventDefault();db.links.push({id:'link'+Date.now(),name:$('linkName').value.trim(),city:$('linkCity').value,url:$('linkUrl').value.trim(),address:$('linkAddress').value.trim()});$('linkEditorForm').reset();save()};
+ $('linkReset').onclick=()=>$('linkEditorForm').reset();
+ $('taskEditorForm').onsubmit=e=>{e.preventDefault();db.tasks.push({id:'task'+Date.now(),group:$('taskGroup').value,name:$('taskName').value.trim(),detail:$('taskDetail').value.trim(),done:false});$('taskEditorForm').reset();save()};
+ $('taskReset').onclick=()=>$('taskEditorForm').reset();
+ $('openCalendarEditor').onclick=()=>document.querySelector('[data-page="calendarPage"]').click();
+ $('exportSiteBackup').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='backup-personalizacoes-uk-2027.json';a.click();URL.revokeObjectURL(u)};
+ $('importSiteBackup').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{db=JSON.parse(r.result);save();alert('Backup importado.')}catch(err){alert('Arquivo de backup inválido.')}};r.readAsText(f)};
+ $('resetSiteCustom').onclick=()=>{if(confirm('Apagar as atrações, fotos, links e tarefas personalizadas deste editor?')){db={places:[],photos:{},links:[],tasks:[]};localStorage.removeItem(K);location.reload()}};
+ renderAll();
+})();
+</script>
+<script>
+document.querySelectorAll('[data-destination-link]').forEach(a=>{
+ a.addEventListener('click',e=>{
+  e.preventDefault();
+  const page=a.dataset.destinationLink;
+  const nav=document.querySelector(`[data-page="${page}"]`);
+  if(nav) nav.click();
+ });
+});
+</script>
+
+
+<script>
+/* Abas internas, rotas por URL (#pagina/aba) e Orçamento */
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- Sub-abas ---------- */
+const tabState={};
+const barOf=p=>[...p.children].find(c=>c.classList.contains('subtabs'));
+function writeHash(pg,tab){const h='#'+pg+(tab?'/'+tab:'');if(location.hash===h)return;try{history.replaceState(null,'',h)}catch(e){}}
+function setTab(id,key,write){
+  const page=document.getElementById(id),bar=page&&barOf(page);if(!bar)return;
+  const btns=[...bar.children];if(!btns.some(b=>b.dataset.tab===key))key=btns[0].dataset.tab;
+  tabState[id]=key;
+  btns.forEach(b=>{const on=b.dataset.tab===key;b.classList.toggle('active',on);b.setAttribute('aria-selected',on)});
+  $$('[data-pane]',page).forEach(el=>{el.hidden=!el.dataset.pane.split(' ').includes(key)});
+  if(write)writeHash(id,key);
+}
+function buildTabs(page,tabs){
+  if(!page||barOf(page))return;
+  const bar=document.createElement('div');bar.className='subtabs';bar.setAttribute('role','tablist');
+  tabs.forEach(([k,l])=>{const b=document.createElement('button');b.type='button';b.dataset.tab=k;b.textContent=l;b.setAttribute('role','tab');b.onclick=()=>setTab(page.id,k,true);bar.appendChild(b)});
+  const intro=[...page.children].find(c=>c.classList.contains('page-intro'));
+  intro?intro.after(bar):page.prepend(bar);
+  setTab(page.id,tabs[0][0],false);
+}
+const CITY=[['visao','Visão geral'],['locomover','Como se locomover'],['lugares','Lugares'],['mapa','Mapa'],['links','Links e favoritos']];
+['london','manchester','edinburgh'].forEach(id=>{
+  const p=document.getElementById(id);if(!p)return;
+  let heads=0;
+  [...p.children].flatMap(c=>c.classList.contains('guide-wrap')?[...c.children]:[c]).forEach(c=>{
+    let pane=null;const cl=c.classList;
+    if(cl.contains('info-intro'))pane='visao';
+    else if(cl.contains('transport-panel'))pane='locomover';
+    else if(cl.contains('attraction-grid')||cl.contains('guide-grid'))pane='lugares';
+    else if(cl.contains('section-head'))pane=heads++===0?'visao':'lugares';
+    else if(cl.contains('favorites-panel'))pane='links';
+    else if(cl.contains('panel')){const t=((c.querySelector('h3')||{}).textContent||'').trim();pane=/^Mapa/i.test(t)?'mapa':/^Links/i.test(t)?'links':'lugares'}
+    if(pane)c.dataset.pane=pane;
+  });
+  buildTabs(p,CITY);
+});
+buildTabs(document.getElementById('budget'),[['resumo','Resumo'],['gastos','Gastos'],['cotacoes','Cotações e meta']]);
+
+/* ---------- Rotas (#pagina/aba) ---------- */
+$$('.nav [data-page]').forEach(b=>b.addEventListener('click',()=>{
+  const pg=b.dataset.page,t=tabState[pg],h='#'+pg+(t?'/'+t:'');
+  if(location.hash===h||(!location.hash&&pg==='overview'))return;
+  try{history.pushState(null,'',h)}catch(e){location.hash=h}
+}));
+function route(){
+  const [pg,tab]=decodeURIComponent(location.hash.slice(1)).split('/');
+  if(!pg||!/^[\w-]+$/.test(pg))return;
+  const btn=$('.nav [data-page="'+pg+'"]');if(!btn)return;
+  if(tab)setTab(pg,tab,false);
+  btn.click();
+}
+window.addEventListener('popstate',route);window.addEventListener('hashchange',route);
+
+/* ---------- Orçamento ---------- */
+const KEY='uk27-budget-v1';
+const CATS=['Passagem aérea','Hospedagem','Trem e transporte','Alimentação','Ingressos e passeios','Curso e intercâmbio','Seguro e documentos','Chip/eSIM e telefonia','Compras e roupas','Outros'];
+const CITIES=['Geral','Manchester','Londres','Edimburgo','Paris','Outra'];
+const blank=()=>({rates:{GBP:'',EUR:''},fee:'',goal:'',items:[]});
+function load(){
+  try{const d=JSON.parse(localStorage.getItem(KEY)||'null');
+    if(d&&Array.isArray(d.items))return Object.assign(blank(),d,{rates:Object.assign({GBP:'',EUR:''},d.rates||{})})}catch(e){}
+  const s=blank();
+  return s;
+}
+let S=load(),editId=null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const num=v=>{if(typeof v==='number')return v;let s=String(v==null?'':v).trim().replace(/\s|R\$|£|€/g,'');if(!s)return NaN;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=parseFloat(s);return isFinite(n)?n:NaN};
+const fmt=(n,c)=>n.toLocaleString('pt-BR',{style:'currency',currency:c||'BRL'});
+function inBRL(i){
+  if(i.cur==='BRL')return i.amount;
+  const own=num(i.rate);if(own>0)return i.amount*own;
+  const g=num(S.rates[i.cur]);if(!(g>0))return null;
+  return i.amount*g*(1+(num(S.fee)||0)/100);
+}
+function totals(){let all=0,paid=0,miss=0;S.items.forEach(i=>{const v=inBRL(i);if(v===null){miss++;return}all+=v;if(i.status==='pago')paid+=v});return{all,paid,due:all-paid,miss}}
+function group(k){const m={};S.items.forEach(i=>{const v=inBRL(i);if(v!==null)m[i[k]]=(m[i[k]]||0)+v});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function bars(sel,rows,total){
+  $(sel).innerHTML=rows.length?rows.map(([k,v])=>'<div class="bud-row"><span>'+esc(k)+'</span><div class="bud-bar"><i style="width:'+(total?Math.max(2,v/total*100):0)+'%"></i></div><b>'+fmt(v)+'</b></div>').join(''):'<div class="bud-empty">Nenhum gasto ainda.</div>';
+}
+function renderSummary(){
+  const t=totals(),goal=num(S.goal)||0,gbp=num(S.rates.GBP);
+  const np=S.items.filter(i=>i.status==='pago').length;
+  $('#budKpis').innerHTML=[
+    ['Total do orçamento',fmt(t.all),gbp>0?'≈ '+fmt(t.all/gbp,'GBP'):''],
+    ['Já pago',fmt(t.paid),np+' gasto(s)'],
+    ['A pagar',fmt(t.due),(S.items.length-np)+' gasto(s)'],
+    ['Meta',goal>0?fmt(goal):'—',goal>0?(t.all<=goal?'Sobram '+fmt(goal-t.all):'Acima em '+fmt(t.all-goal)):'Defina em Cotações e meta']
+  ].map(r=>'<div class="bud-kpi"><span>'+r[0]+'</span><b>'+r[1]+'</b><small>'+esc(r[2])+'</small></div>').join('');
+  $('#budGoal').innerHTML=goal>0?'<div class="bud-bar'+(t.all>goal?' over':'')+'"><i style="width:'+Math.min(100,t.all/goal*100)+'%"></i></div><div class="bud-hint">'+Math.round(t.all/goal*100)+'% da meta usada</div>':'<div class="bud-empty">Defina uma meta na aba “Cotações e meta” para acompanhar o uso.</div>';
+  bars('#budByCat',group('cat'),t.all);bars('#budByCity',group('city'),t.all);
+  const w=$('#budWarn');w.hidden=!t.miss;if(t.miss)w.textContent=t.miss+' gasto(s) em moeda estrangeira ficaram fora dos totais porque falta definir a cotação (aba “Cotações e meta”).';
+  const ft=$('#finTotal'),fn=$('#finNote');
+  if(ft&&fn){ft.textContent=fmt(t.all);fn.textContent=S.items.length+' gasto(s) · pago '+fmt(t.paid)+' · a pagar '+fmt(t.due)}
+}
+function renderTable(){
+  const q=$('#fQ').value.toLowerCase(),fc=$('#fCat').value,fs=$('#fStatus').value;
+  const rows=S.items.filter(i=>(!q||i.desc.toLowerCase().includes(q))&&(!fc||i.cat===fc)&&(!fs||i.status===fs)).sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999'));
+  $('#bBody').innerHTML=rows.map(i=>{const v=inBRL(i);
+    return '<tr><td>'+(i.date?i.date.split('-').reverse().join('/'):'—')+'</td><td>'+esc(i.desc)+'</td><td>'+esc(i.cat)+'</td><td>'+esc(i.city)+'</td><td class="r">'+fmt(i.amount,i.cur)+'</td><td class="r">'+(v===null?'<span class="bud-miss">sem cotação</span>':fmt(v))+'</td><td><button type="button" class="bud-chip '+i.status+'" data-act="tog" data-id="'+i.id+'">'+(i.status==='pago'?'Pago':'Previsto')+'</button></td><td class="r"><button type="button" class="btn" data-act="edit" data-id="'+i.id+'">Editar</button> <button type="button" class="btn danger" data-act="del" data-id="'+i.id+'">Excluir</button></td></tr>';
+  }).join('')||'<tr><td colspan="8" class="bud-empty">Nenhum gasto encontrado.</td></tr>';
+  $('#bFoot').textContent='Total filtrado: '+fmt(rows.reduce((s,i)=>s+(inBRL(i)||0),0))+' · '+rows.length+' gasto(s)';
+}
+const renderAll=()=>{renderSummary();renderTable()};
+const fill=(sel,list,first)=>{$(sel).innerHTML=(first?'<option value="">'+first+'</option>':'')+list.map(x=>'<option>'+esc(x)+'</option>').join('')};
+fill('#bCat',CATS);fill('#bCity',CITIES);fill('#fCat',CATS,'Todas as categorias');
+$('#rGBP').value=S.rates.GBP;$('#rEUR').value=S.rates.EUR;$('#rFee').value=S.fee;$('#rGoal').value=S.goal;
+[['#rGBP',v=>S.rates.GBP=v],['#rEUR',v=>S.rates.EUR=v],['#rFee',v=>S.fee=v],['#rGoal',v=>S.goal=v]].forEach(([sel,set])=>$(sel).addEventListener('input',e=>{set(e.target.value.trim());save();renderAll()}));
+['#fQ','#fCat','#fStatus'].forEach(s=>$(s).addEventListener('input',renderTable));
+const syncRate=()=>{const b=$('#bCur').value==='BRL';$('#bRate').disabled=b;if(b)$('#bRate').value=''};
+$('#bCur').addEventListener('change',syncRate);syncRate();
+function resetForm(){editId=null;$('#bForm').reset();$('#bFormTitle').textContent='Novo gasto';$('#bSubmit').textContent='Adicionar';$('#bCancel').hidden=true;$('#bMsg').textContent='';syncRate()}
+$('#bCancel').onclick=resetForm;
+$('#bForm').onsubmit=e=>{
+  e.preventDefault();
+  const f={desc:$('#bDesc').value.trim(),cat:$('#bCat').value,city:$('#bCity').value,amount:num($('#bAmount').value),cur:$('#bCur').value,rate:$('#bRate').value.trim(),status:$('#bStatus').value,date:$('#bDate').value};
+  if(!f.desc||isNaN(f.amount)||f.amount<0){$('#bMsg').textContent='Informe uma descrição e um valor válido (ex.: 1234,56).';return}
+  if(f.rate&&!(num(f.rate)>0)){$('#bMsg').textContent='A cotação própria precisa ser um número maior que zero.';return}
+  if(editId){const i=S.items.find(x=>x.id===editId);if(i)Object.assign(i,f)}else S.items.push(Object.assign({id:'b'+Date.now()+Math.random().toString(36).slice(2,6)},f));
+  save();resetForm();renderAll();
+};
+$('#bBody').onclick=e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;const i=S.items.find(x=>x.id===b.dataset.id);if(!i)return;
+  if(b.dataset.act==='tog'){i.status=i.status==='pago'?'previsto':'pago';save();renderAll()}
+  else if(b.dataset.act==='del'){if(confirm('Excluir este gasto?')){S.items=S.items.filter(x=>x!==i);save();renderAll()}}
+  else{editId=i.id;$('#bDesc').value=i.desc;$('#bCat').value=i.cat;$('#bCity').value=i.city;$('#bAmount').value=String(i.amount).replace('.',',');$('#bCur').value=i.cur;$('#bRate').value=i.rate||'';$('#bStatus').value=i.status;$('#bDate').value=i.date||'';syncRate();if(i.cur!=='BRL')$('#bRate').value=i.rate||'';$('#bFormTitle').textContent='Editar gasto';$('#bSubmit').textContent='Salvar alterações';$('#bCancel').hidden=false;$('#bForm').scrollIntoView({behavior:'smooth',block:'center'})}
+};
+function dl(name,type,content){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#bCsv').onclick=()=>{
+  const q=s=>'"'+String(s).replace(/"/g,'""')+'"';
+  const L=[['Data','Descrição','Categoria','Cidade','Valor','Moeda','Valor em R$','Status'].join(';')];
+  S.items.forEach(i=>{const v=inBRL(i);L.push([i.date||'',q(i.desc),q(i.cat),q(i.city),String(i.amount).replace('.',','),i.cur,v===null?'':v.toFixed(2).replace('.',','),i.status].join(';'))});
+  dl('orcamento-uk-2027.csv','text/csv;charset=utf-8','\ufeff'+L.join('\r\n'));
+};
+$('#bExport').onclick=()=>dl('backup-orcamento-uk-2027.json','application/json',JSON.stringify(S,null,2));
+$('#bImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d||!Array.isArray(d.items))throw 0;S=Object.assign(blank(),d,{rates:Object.assign({GBP:'',EUR:''},d.rates||{})});save();$('#rGBP').value=S.rates.GBP;$('#rEUR').value=S.rates.EUR;$('#rFee').value=S.fee;$('#rGoal').value=S.goal;renderAll();alert('Backup importado.')}catch(err){alert('Arquivo de backup inválido.')}};r.readAsText(f);e.target.value=''};
+$('#bReset').onclick=()=>{if(confirm('Apagar todos os gastos, cotações e a meta do orçamento?')){S=blank();save();['#rGBP','#rEUR','#rFee','#rGoal'].forEach(s=>$(s).value='');resetForm();renderAll()}};
+save();renderAll();
+
+/* ---------- Abrir pela URL ---------- */
+route();
+})();
+</script>
+
+<script>
+/* Contagem regressiva, página Hoje, configurações, meus dados e uso offline */
+(function(){
+'use strict';
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PREFIX='uk27-',SKEY='uk27-settings-v1';
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');return m?new Date(+m[1],+m[2]-1,+m[3]):null};
+const today0=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const diff=(a,b)=>Math.round((b-a)/864e5);
+const fmtLong=d=>d.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const fmtShort=d=>d.getDate()+' '+MES[d.getMonth()];
+const plural=(n,a,b)=>n+' '+(n===1?a:b);
+let ST={};try{ST=JSON.parse(localStorage.getItem(SKEY)||'{}')||{}}catch(e){}
+const saveST=()=>{try{localStorage.setItem(SKEY,JSON.stringify(ST))}catch(e){}};
+
+function phase(){
+  const s=parse(ST.start),e=parse(ST.end),t=today0();
+  if(!s)return{k:'none'};
+  if(t<s)return{k:'before',days:diff(t,s),s,e};
+  if(!e||t<=e)return{k:'during',day:diff(s,t)+1,total:e?diff(s,e)+1:null,s,e};
+  return{k:'after',s,e};
+}
+function evs(){
+  let a=[];try{a=(typeof events!=='undefined'&&Array.isArray(events))?events:[]}catch(e){}
+  return a.filter(x=>x&&x.date).slice().sort((p,q)=>(p.date+(p.start||'')).localeCompare(q.date+(q.start||'')));
+}
+const evLine=(x,showDate)=>{
+  const d=parse(x.date),lab=showDate?(d?fmtShort(d):x.date):(x.start?x.start+(x.end?'–'+x.end:''):'Dia todo');
+  return '<div class="td-ev"><span class="td-t">'+esc(lab)+'</span><div><b>'+esc(x.title)+'</b><small>'+esc([x.place,x.notes].filter(Boolean).join(' · '))+'</small></div></div>';
+};
+function chipText(p){
+  return p.k==='before'?'⏳ Faltam '+plural(p.days,'dia','dias'):p.k==='during'?'✈ Dia '+p.day+(p.total?' de '+p.total:''):p.k==='after'?'✓ Viagem concluída':'⏳ Definir datas da viagem';
+}
+function renderChip(){
+  let chip=$('#cdChip');
+  if(!chip){const box=$('.top-actions');if(!box)return;chip=document.createElement('button');chip.id='cdChip';chip.type='button';chip.className='btn';chip.dataset.go='today';box.prepend(chip)}
+  chip.textContent=chipText(phase());
+}
+function renderStats(){
+  const p=phase();if(p.k==='none'||!p.e)return;
+  const first=$('#overview .stats .stat:first-child');
+  if(first){const b=$('b',first),sm=$('small',first);if(b)b.textContent=fmtShort(p.s)+' – '+fmtShort(p.e);if(sm)sm.textContent=(diff(p.s,p.e)+1)+' dias de viagem'}
+  const sn=$('.side-note');
+  if(sn){const b=$('b',sn);if(b)b.textContent=fmtShort(p.s)+' — '+fmtShort(p.e)+' '+p.e.getFullYear();const n=sn.childNodes[1];if(n&&n.nodeType===3)n.nodeValue=(diff(p.s,p.e)+1)+' dias no Reino Unido'}
+}
+function renderToday(){
+  const p=phase(),t=today0(),ts=ymd(t),all=evs();let hero;
+  if(p.k==='none')hero='<div class="td-big">Defina as datas da viagem</div><div class="td-sub">Para ver a contagem regressiva e o dia a dia.</div><button class="btn primary" data-go="settings" type="button">Abrir Configurações</button>';
+  else if(p.k==='before')hero='<div class="td-big">Faltam '+plural(p.days,'dia','dias')+'</div><div class="td-sub">A viagem começa em '+esc(fmtLong(p.s))+(p.e?' e termina em '+esc(fmtLong(p.e)):'')+'.</div>';
+  else if(p.k==='during')hero='<div class="td-big">Dia '+p.day+(p.total?' de '+p.total:'')+'</div><div class="td-sub">'+esc(t.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'}))+'</div>';
+  else hero='<div class="td-big">Viagem concluída</div><div class="td-sub">'+(p.e?'Terminou em '+esc(fmtLong(p.e))+'.':'')+'</div>';
+  $('#tdHero').innerHTML=hero;
+  const td=all.filter(x=>x.date===ts),nx=all.filter(x=>x.date>ts).slice(0,6);
+  $('#tdToday').innerHTML=td.length?td.map(x=>evLine(x,false)).join(''):'<div class="bud-empty">Nenhum evento para hoje.</div>';
+  $('#tdNext').innerHTML=nx.length?nx.map(x=>evLine(x,true)).join(''):'<div class="bud-empty">Nenhum evento futuro cadastrado.</div>';
+  let n=0,tot=0;
+  try{tot=prep.length;const sv=JSON.parse(localStorage.getItem(CHECK_KEY)||'{}')||{};n=prep.filter((x,i)=>sv['prep-'+i]).length}catch(e){}
+  $('#tdPrep').innerHTML=tot?'<div class="bud-bar"><i style="width:'+Math.round(n/tot*100)+'%"></i></div><div class="bud-hint">'+n+' de '+tot+' itens concluídos · <button class="btn" data-go="prep" type="button">Abrir checklist</button></div>':'<div class="bud-empty">Sem itens no checklist.</div>';
+}
+const renderAll=()=>{renderChip();renderStats();renderToday()};
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-go]');if(!b)return;const n=$('.nav [data-page="'+b.dataset.go+'"]');if(n)n.click()});
+$$('.nav [data-page]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.page==='today')renderToday()}));
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderAll()});
+
+/* Datas da viagem */
+const sS=$('#stStart'),sE=$('#stEnd');sS.value=ST.start||'';sE.value=ST.end||'';
+function onSet(){
+  const m=$('#stMsg');
+  if(sS.value&&sE.value&&sE.value<sS.value){m.textContent='A data final é anterior à inicial.';return}
+  ST.start=sS.value;ST.end=sE.value;saveST();m.textContent='Datas salvas.';renderAll();
+}
+sS.addEventListener('change',onSet);sE.addEventListener('change',onSet);
+
+/* Meus dados */
+function exportData(){
+  const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(PREFIX)===0)data[k]=localStorage.getItem(k)}
+  return{app:'uk-planner',version:1,exportedAt:new Date().toISOString(),data};
+}
+function importData(obj,reload){
+  if(!obj||obj.app!=='uk-planner'||!obj.data||typeof obj.data!=='object')throw new Error('formato');
+  const ent=Object.entries(obj.data);
+  if(ent.some(([k,v])=>k.indexOf(PREFIX)!==0||typeof v!=='string'))throw new Error('formato');
+  clearAll();ent.forEach(([k,v])=>localStorage.setItem(k,v));
+  if(reload!==false)location.reload();
+}
+function clearAll(){const ks=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.indexOf(PREFIX)===0)ks.push(k)}ks.forEach(k=>localStorage.removeItem(k))}
+window.UKData={exportData,importData,clearAll};
+$('#dtExport').onclick=()=>{
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(exportData(),null,2)],{type:'application/json'}));
+  a.download='meus-dados-uk-planner-'+ymd(new Date())+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+$('#dtImport').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{importData(JSON.parse(r.result))}catch(err){$('#dtMsg').textContent='Arquivo inválido: use um arquivo exportado por este site.'}};
+  r.readAsText(f);e.target.value='';
+};
+$('#dtErase').onclick=()=>{if(confirm('Apagar todos os dados deste navegador (eventos, checklist, orçamento, edições e datas)? Exporte antes se quiser guardar.')){clearAll();location.reload()}};
+
+/* Uso offline */
+const hasSW='serviceWorker' in navigator,okCtx=hasSW&&(location.protocol==='https:'||location.hostname==='localhost');
+if(okCtx)navigator.serviceWorker.register('sw.js').then(()=>{offStatus()}).catch(()=>{});
+function offStatus(){
+  const el=$('#offStatus');
+  el.textContent=!hasSW?'Este navegador não suporta uso offline.':!okCtx?'O uso offline só funciona quando o site é aberto por um endereço https, não pelo arquivo no computador.':(navigator.serviceWorker.controller?'Modo offline ativo neste aparelho. Use “Preparar para uso offline” para guardar também as fotos e fontes.':'Ativando o modo offline… recarregue a página uma vez.');
+}
+offStatus();
+$('#offPrep').onclick=async()=>{
+  const out=$('#offProg');
+  if(!okCtx||!navigator.serviceWorker.controller){out.textContent='Recarregue a página e tente de novo.';return}
+  const html=document.documentElement.outerHTML.replace(/&amp;/g,'&'),urls=new Set();
+  for(const m of html.matchAll(/https:\/\/images\.unsplash\.com\/[^"')\s<\\]+/g))urls.add(m[0]);
+  for(const m of html.matchAll(/https:\/\/fonts\.googleapis\.com\/[^"')\s<\\]+/g)){
+    urls.add(m[0]);
+    try{const t=await (await fetch(m[0])).text();for(const f of t.matchAll(/url\((https:[^)]+)\)/g))urls.add(f[1])}catch(e){}
+  }
+  const q=[...urls],total=q.length;let done=0,fail=0;
+  const run=async()=>{while(q.length){const u=q.shift();try{await fetch(u,{mode:'no-cors'})}catch(e){fail++}out.textContent='Baixando '+(++done)+' de '+total+'…'}};
+  await Promise.all([run(),run(),run(),run()]);
+  out.textContent=fail?'Concluído, com '+fail+' item(ns) que falharam. Tente de novo com internet.':'Pronto: fotos e fontes guardadas para uso offline.';
+};
+
+renderAll();
+if(!location.hash&&phase().k==='during'){const n=$('.nav [data-page="today"]');if(n)n.click()}
+})();
+</script>
+
+</body></html>
